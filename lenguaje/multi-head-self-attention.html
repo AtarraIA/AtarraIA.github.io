@@ -515,6 +515,27 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
   <aside class="notes"><p>Contraste clave: en el perceptrón, $W$ no depende de $x$. Aquí los coeficientes son función de toda la secuencia $X$. Volver a la oración del banco: el embedding de la sesión pasada da el mismo vector en las tres oraciones.</p></aside>
 </section>
 
+<section class="slide" id="s-chain" data-title="Refinamiento en cadena">
+  <h2 class="label">Refinamiento en cadena</h2>
+  <div class="main">
+    <div class="grid">
+      <div class="g1-4">
+        <p data-step="1">Antes del transformer, «torre» tiene un vector genérico: algo grande, una construcción.</p>
+        <p data-step="2">«Eiffel» le aporta una corrección $\Delta E$: lo empuja hacia París.</p>
+        <p data-step="3">«miniatura» le aporta otra: lo aleja de lo grande. Cada palabra del contexto suma su parte.</p>
+        <p data-step="4" class="small">El vector nunca se reemplaza: se corrige, $E' = E + \Delta E$. Esa es la idea que formalizaremos con los coeficientes de atención.</p>
+      </div>
+      <div class="g5-12 ix" data-step="1" data-keep tabindex="-1" style="text-align:center">
+        <div id="ch-sent" style="height:2.4em;font-size:var(--body);display:flex;align-items:center;justify-content:center"></div>
+        <svg class="svgfig" id="ch-svg" viewBox="0 0 760 520" width="760" height="520" style="margin:0 auto;cursor:grab"></svg>
+        <p class="howto">Blanco: el vector original de «torre». Punteado amarillo: la corrección que aporta cada palabra. Arrastre para girar la escena. Ejes ilustrativos.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Ejemplo tomado de: 3Blue1Brown, «Attention in transformers, step-by-step» (capítulo 6 de Deep Learning).</p>
+  <aside class="notes"><p>Preguntar al público antes de cada paso: ¿hacia dónde debería moverse el vector? Hacer notar que el efecto se acumula: el segundo ΔE parte de donde dejó el primero. Esto prepara la conexión residual de la sección IX.</p></aside>
+</section>
+
 <!-- ================================================================ III -->
 <section class="slide cover" id="s-sec3" data-title="III · Procesamiento del transformer">
   <div class="main">
@@ -909,6 +930,28 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
   <aside class="notes"><p>Volver a las tres columnas del tablero (Query / Key / Value) y escribir debajo $XW^{(q)}$, $XW^{(k)}$, $XW^{(v)}$. A partir de aquí, cada dimensión tiene su versión GPT-3.</p></aside>
 </section>
 
+<section class="slide" id="s-adj" data-title="Un cabezal que busca adjetivos">
+  <h2 class="label">Un cabezal que busca adjetivos</h2>
+  <div class="main">
+    <div class="grid">
+      <div class="g1-4">
+        <p data-step="1">Imaginemos un cabezal que aprendió a juntar cada sustantivo con sus adjetivos.</p>
+        <p data-step="2"><span class="acc">Query</span>: cada sustantivo pregunta «¿hay adjetivos que me describan?». $\q=\x\W^{(q)}$ lleva esa pregunta a una dirección.</p>
+        <p data-step="3"><span class="acc">Key</span>: $\kk=\x\W^{(k)}$ lleva a los adjetivos a esa misma dirección; las demás palabras quedan lejos.</p>
+        <p data-step="4" class="small">Producto punto grande ⇒ peso grande. La posición, que va dentro del vector, decide qué adjetivo es de qué sustantivo. En español van <strong>después</strong> del sustantivo.</p>
+      </div>
+      <div class="g5-12 ix" data-step="1" data-keep tabindex="-1" style="text-align:center">
+        <div class="toks" id="adj-toks"></div>
+        <svg class="svgfig" id="adj-svg" viewBox="0 0 700 430" width="700" height="430" style="margin:0 auto;cursor:grab"></svg>
+        <div id="adj-bars"></div>
+        <p class="howto">Espacio de queries y keys ($\Dk$ dimensiones, aquí 3). Amarillo: queries de los sustantivos; blanco: keys de los adjetivos; gris: keys del resto. Arrastre para girar. Valores ilustrativos; un cabezal real aprende lo que le sirva para bajar el error.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Ejemplo adaptado de: 3Blue1Brown, «Attention in transformers, step-by-step» (capítulo 6 de Deep Learning).</p>
+  <aside class="notes"><p>Conectar con Netflix: la query es «lo que quiero», la key es «lo que ofrezco». La diferencia es que aquí las dos salen del mismo texto, con matrices distintas. Si preguntan: nadie programa «busca adjetivos»; es un ejemplo del tipo de patrón que un cabezal puede aprender.</p></aside>
+</section>
+
 <section class="slide" id="s-y" data-title="La salida Y">
   <h2 class="label">La salida</h2>
   <div class="main">
@@ -1031,6 +1074,28 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
   <aside class="notes"><p>Recorrer el diagrama de abajo hacia arriba: tres proyecciones, producto, escala, softmax, producto con $V$.</p></aside>
 </section>
 
+<section class="slide" id="s-mask" data-title="Máscara causal">
+  <h2 class="label">Máscara causal</h2>
+  <div class="main">
+    <div class="grid">
+      <div class="g1-4">
+        <p data-step="1">GPT se entrena prediciendo la <strong>siguiente</strong> palabra, y lo hace en todas las posiciones a la vez: una sola frase da muchos ejemplos de entrenamiento.</p>
+        <p data-step="2">Entonces una palabra <span class="acc">no puede mirar</span> las que vienen después: le revelarían la respuesta.</p>
+        <p data-step="3">Antes de softmax, los puntajes hacia el futuro se ponen en $-\infty$:</p>
+        <p data-step="3" class="center">$e^{-\infty}=0$</p>
+        <p data-step="4" class="small">Esos pesos quedan en 0 y cada fila sigue sumando 100 %. La matriz queda triangular.</p>
+      </div>
+      <div class="g5-12 ix" data-step="1" data-keep tabindex="-1" style="text-align:center">
+        <div class="btns"><button class="b on" id="mk-off">Sin máscara</button><button class="b" id="mk-on">Con máscara</button></div>
+        <svg class="svgfig" id="mk-svg" viewBox="0 0 760 560" width="760" height="560" style="margin:0 auto"></svg>
+        <p class="howto">Fila: la palabra que mira (query). A la derecha, la palabra que debe predecir. Con la máscara, la fila $n$ solo ve las posiciones $1,\dots,n$. Esc devuelve el control.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Tomado de: 3Blue1Brown, «Attention in transformers, step-by-step»; Vaswani <em>et al.</em> (2017).</p>
+  <aside class="notes"><p>Pregunta al público: sin máscara, ¿cuánto le cuesta a «lancha» predecir «vimos»? Nada: puede mirarla. Activar la máscara: el triángulo superior se marca con −∞ y luego queda en 0. Hacer notar que la primera fila solo puede mirarse a sí misma.</p><p>La máscara es esencial en el entrenamiento de GPT; la atención cruzada (traducción) no la usa.</p></aside>
+</section>
+
 <section class="slide" id="s-alg1" data-title="Algoritmo 12.1" data-optional>
   <h2 class="label">Algoritmo</h2>
   <div class="main">
@@ -1147,6 +1212,27 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
     <p class="cover-sub">Atención + conexiones residuales + normalización + MLP.</p>
   </div>
   <aside class="notes"><p>Ahora armamos la capa completa de la diapositiva del principio.</p></aside>
+</section>
+
+<section class="slide" id="s-delta" data-title="Cada cabezal suma una corrección">
+  <h2 class="label">Cada cabezal suma una corrección</h2>
+  <div class="main">
+    <div class="grid">
+      <div class="g1-4">
+        <p data-step="1">El vector de entrada $E$ de «banco».</p>
+        <p data-step="2">Cada cabezal propone su propia corrección $\Delta E_h$, una mezcla de values ponderada por sus pesos de atención.</p>
+        <p data-step="5">La capa las suma al vector original:</p>
+        <p data-step="5" class="center">$E' = \acc{E} + \textstyle\sum_h \Delta E_h$</p>
+        <p data-step="5" class="small">Eso es la <span class="acc">conexión residual</span>: $\Y(\X)+\X$. La atención no reemplaza al vector, lo corrige; por eso la identidad de la palabra y su posición no se pierden de capa en capa.</p>
+      </div>
+      <div class="g5-12 ix" data-step="1" data-keep tabindex="-1" style="text-align:center">
+        <svg class="svgfig" id="dl-svg" viewBox="0 0 720 540" width="720" height="540" style="margin:0 auto;cursor:grab"></svg>
+        <p class="howto">Cada → agrega la corrección de un cabezal (GPT-3 tiene 96 por capa). Arrastre para girar la escena. Ejes y valores ilustrativos.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Idea tomada de: 3Blue1Brown, «Attention in transformers, step-by-step»; Bishop &amp; Bishop (2024), §12.1.7, ecuación (12.20).</p>
+  <aside class="notes"><p>Recordar «torre → Eiffel → miniatura»: es la misma idea, ahora con varios cabezales trabajando a la vez sobre el mismo vector. Luego pasar a la figura de la capa completa y señalar la flecha residual.</p></aside>
 </section>
 
 <section class="slide" id="s-lay" data-title="Capa de transformer">
@@ -1593,6 +1679,7 @@ const Deck = (() => {
     const s = slides[n];
     clearTimeout(s._lt); s.classList.remove('leaving');
     s._si = opt.fromEnd ? s._steps.length - 1 : 0;
+    if (opt.step) s._si = clamp(opt.step - 1, 0, s._steps.length - 1);
     $$('[data-step]', s).forEach(e => e.classList.remove('vis', 'past', 'now'));
     $$('.run', s).forEach(e => e.classList.remove('run'));
     void s.offsetWidth;
@@ -1710,15 +1797,16 @@ const Deck = (() => {
       const a = document.activeElement;
       if (a && a.closest && a.closest('.ix') && !(e.target.closest && e.target.closest('.ix'))) a.blur();
     });
-    addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== cur) go(n - 1); });
+    addEventListener('hashchange', () => { const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/); if (m && (+m[1] - 1 !== cur || m[2])) go(+m[1] - 1, { force: true, step: m[2] ? +m[2] : 0 }); });
     $('#bar .prev').addEventListener('click', prev);
     $('#bar .next').addEventListener('click', next);
     $('#bar .fs').addEventListener('click', fs);
     $('#bar .th').addEventListener('click', () => toggleTheme());
     try { if (localStorage.getItem('atarraia-tema') === 'claro') toggleTheme(true); } catch (_) {}
     fit();
-    const n0 = parseInt(location.hash.slice(1), 10);
-    go(n0 ? n0 - 1 : 0, { force: true });
+    /* #n abre la diapositiva n; #n.k la abre en el paso k */
+    const m0 = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+    go(m0 ? +m0[1] - 1 : 0, { force: true, step: m0 && m0[2] ? +m0[2] : 0 });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { $$('.tblw').forEach(placeRules); });
   }
   return { init, go, next, prev, get cur() { return cur; }, slides };
@@ -3124,6 +3212,9 @@ IX['s-refs'] = (() => {
     el.y.ln.style.opacity = el.y.hd.style.opacity = el.y.tx.style.opacity = ph > 2.0 ? 1 : 0;
     arrow(el.y.ln, el.y.hd, [0, 0, 0], cur);
     const Yp = pr(cur); el.y.tx.setAttribute('x', Yp[0] + 12); el.y.tx.setAttribute('y', Yp[1] + 4);
+    arrow(el.d.ln, el.d.hd, X0, cur);
+    const Dm = pr(X0.map((v, i) => (v + cur[i]) / 2)); el.d.tx.setAttribute('x', Dm[0] + 8); el.d.tx.setAttribute('y', Dm[1] - 8);
+    [el.d.ln, el.d.hd, el.d.tx].forEach(e => e.style.opacity = ph > 2.3 ? 1 : 0);
     /* pulso que «envía» el vector a través del transformer */
     /* pulso: punta de x → caja TRANSFORMER → origen */
     const O = pr([0, 0, 0]);
@@ -3155,11 +3246,237 @@ IX['s-refs'] = (() => {
       el.y = { ln: S('line', { stroke: C.acc, 'stroke-width': 4 }, svg), hd: S('polygon', { fill: C.acc }, svg), tx: S('text', { 'font-size': 14, fill: C.acc, 'font-weight': 700 }, svg) };
       el.y.tx.textContent = 'y  (enriquecido)';
       el.pulse = S('circle', { r: 7, fill: C.acc }, svg);
+      el.d = { ln: S('line', { stroke: C.acc, 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg), hd: S('polygon', { fill: C.acc }, svg), tx: S('text', { 'font-size': 14, fill: C.acc }, svg) };
+      el.d.tx.textContent = 'ΔE';
       dragYaw(svg, st);
       frame(0);
     },
     enter() { lastIdx = -1; lp.start(); },
     leave() { setTimeout(() => lp.stop(), 700); }
+  };
+})();
+
+/* =====================================================================
+   ESCENA 3D DE VECTORES (reutilizable): ejes, piso, flechas que crecen
+   ===================================================================== */
+function V3(svg, o = {}) {
+  const st = { yaw: o.yaw ?? -0.65, pitch: o.pitch ?? 0.42 };
+  const cx = o.cx ?? 380, cy = o.cy ?? 330, sc = o.sc ?? 230, f = o.f ?? 5, spin = o.spin ?? 0.0022;
+  const pr = p => proj3(p, st.yaw, st.pitch, cx, cy, sc, f);
+  const floor = [], G = o.ext ?? 1.4;
+  for (let i = 0; i <= 4; i++) {
+    const t = -0.35 + i * (G + 0.35) / 4;
+    floor.push([S('line', { stroke: '#1c1c1c' }, svg), [t, 0, -0.35], [t, 0, G]]);
+    floor.push([S('line', { stroke: '#1c1c1c' }, svg), [-0.35, 0, t], [G, 0, t]]);
+  }
+  const axes = (o.axes || []).map(([lab, dir]) => {
+    const ln = S('line', { stroke: C.zero, 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, svg);
+    const tx = S('text', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, 'letter-spacing': '0.18em', fill: C.mut }, svg); tx.textContent = lab;
+    return { dir, ln, tx };
+  });
+  const layer = S('g', {}, svg);
+  const vecs = {};
+  const ease = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  function drawArrow(v, a, b) {
+    const A = pr(a), B = pr(b);
+    v.ln.setAttribute('x1', A[0]); v.ln.setAttribute('y1', A[1]); v.ln.setAttribute('x2', B[0]); v.ln.setAttribute('y2', B[1]);
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    const ang = Math.atan2(B[1] - A[1], B[0] - A[0]), L = Math.min(16 * B[2], len * 0.45);
+    v.hd.setAttribute('points', [[B[0], B[1]], [B[0] - L * Math.cos(ang - 0.42), B[1] - L * Math.sin(ang - 0.42)], [B[0] - L * Math.cos(ang + 0.42), B[1] - L * Math.sin(ang + 0.42)]].map(q => q.join(',')).join(' '));
+    v.tx.setAttribute('x', B[0] + (v.dx ?? 10)); v.tx.setAttribute('y', B[1] + (v.dy ?? -8));
+  }
+  function vec(id, from, to, op = {}) {
+    let v = vecs[id];
+    if (!v) {
+      v = vecs[id] = { a: from.slice(), b: from.slice() };
+      v.ln = S('line', { 'stroke-linecap': 'round', style: 'transition:opacity 500ms' }, layer);
+      v.hd = S('polygon', { style: 'transition:opacity 500ms' }, layer);
+      v.tx = S('text', { 'font-size': 14, style: 'transition:opacity 500ms' }, layer);
+    }
+    v.a0 = v.a.slice(); v.b0 = v.b.slice(); v.A = from; v.B = to; v.t0 = performance.now(); v.dur = RM.matches ? 0 : (op.dur ?? 900);
+    const col = op.color || C.fg;
+    v.ln.setAttribute('stroke', col); v.ln.setAttribute('stroke-width', op.width ?? 3);
+    v.ln.setAttribute('stroke-dasharray', op.dash || 'none');
+    v.hd.setAttribute('fill', col); v.tx.setAttribute('fill', op.tcolor || col);
+    v.tx.setAttribute('font-weight', op.bold ? 700 : 500); v.tx.textContent = op.label || '';
+    v.dx = op.dx; v.dy = op.dy;
+    [v.ln, v.hd, v.tx].forEach(e => e.style.opacity = op.op ?? 1);
+    if (RM.matches) requestAnimationFrame(frame);
+    return v;
+  }
+  function fade(id, op) { const v = vecs[id]; if (v) [v.ln, v.hd, v.tx].forEach(e => e.style.opacity = op); }
+  function clear() { Object.keys(vecs).forEach(k => { const v = vecs[k]; v.ln.remove(); v.hd.remove(); v.tx.remove(); delete vecs[k]; }); }
+  function frame() {
+    if (!drag) st.yaw += spin;
+    floor.forEach(([ln, a, b]) => { const A = pr(a), B = pr(b); ln.setAttribute('x1', A[0]); ln.setAttribute('y1', A[1]); ln.setAttribute('x2', B[0]); ln.setAttribute('y2', B[1]); });
+    const O = pr([0, 0, 0]);
+    axes.forEach(x => { const B = pr(x.dir.map(v => v * (G + 0.1))); x.ln.setAttribute('x1', O[0]); x.ln.setAttribute('y1', O[1]); x.ln.setAttribute('x2', B[0]); x.ln.setAttribute('y2', B[1]); x.tx.setAttribute('x', B[0]); x.tx.setAttribute('y', B[1] - 10); });
+    const now = performance.now();
+    Object.values(vecs).forEach(v => {
+      const e = v.dur ? ease((now - v.t0) / v.dur) : 1;
+      v.a = v.a0.map((s, i) => s + (v.A[i] - s) * e); v.b = v.b0.map((s, i) => s + (v.B[i] - s) * e);
+      drawArrow(v, v.a, v.b);
+    });
+  }
+  let drag = false;
+  svg.addEventListener('pointerdown', e => {
+    svg.setPointerCapture(e.pointerId); drag = true; const x0 = e.clientX, y0 = e.clientY, a0 = st.yaw, b0 = st.pitch;
+    const mv = ev => { st.yaw = a0 + (ev.clientX - x0) * 0.01; st.pitch = clamp(b0 + (ev.clientY - y0) * 0.006, -0.2, 1.1); };
+    const up = () => { drag = false; svg.removeEventListener('pointermove', mv); svg.removeEventListener('pointerup', up); };
+    svg.addEventListener('pointermove', mv); svg.addEventListener('pointerup', up);
+  });
+  const lp = loop3(frame);
+  return { vec, fade, clear, start: () => lp.start(), stop: () => lp.stop(), frame };
+}
+const add3 = (a, b) => a.map((v, i) => v + b[i]);
+
+/* ---------- refinamiento en cadena: torre → torre Eiffel → torre Eiffel en miniatura ---------- */
+IX['s-chain'] = (() => {
+  let sc, sent;
+  const E0 = [0.05, 0.85, 0.75], D1 = [0.95, 0.25, -0.05], D2 = [-0.05, -0.95, -0.35];
+  const E1 = add3(E0, D1), E2 = add3(E1, D2);
+  const PH = [
+    'la <span class="acc">torre</span>',
+    'la <span class="acc">torre</span> <strong>Eiffel</strong>',
+    'una <span class="acc">torre</span> <strong>Eiffel</strong> en <strong>miniatura</strong>'
+  ];
+  function show(v) {
+    sent.innerHTML = '<span>' + PH[Math.min(Math.max(v, 1), 3) - 1] + '</span>';
+    sc.vec('e0', [0, 0, 0], E0, { label: 'E(torre)', op: v >= 2 ? 0.4 : 1 });
+    if (v >= 2) {
+      sc.vec('d1', E0, E1, { color: C.acc, dash: '6 5', width: 2.5, label: 'ΔE «Eiffel»', dx: -60, dy: -22, op: v >= 3 ? 0.4 : 1 });
+      sc.vec('e1', [0, 0, 0], E1, { color: C.acc, width: 3.5, label: 'E′', bold: true, op: v >= 3 ? 0.4 : 1 });
+    } else { sc.fade('d1', 0); sc.fade('e1', 0); }
+    if (v >= 3) {
+      sc.vec('d2', E1, E2, { color: C.acc, dash: '6 5', width: 2.5, label: 'ΔE «miniatura»', dx: 12, dy: 4 });
+      sc.vec('e2', [0, 0, 0], E2, { color: C.acc, width: 4, label: 'E″', bold: true });
+    } else { sc.fade('d2', 0); sc.fade('e2', 0); }
+  }
+  return {
+    init() {
+      sent = $('#ch-sent');
+      sc = V3($('#ch-svg'), { axes: [['PARÍS', [1, 0, 0]], ['GRANDE', [0, 1, 0]], ['CONSTRUCCIÓN', [0, 0, 1]]], cx: 380, cy: 400, sc: 250, ext: 1.6 });
+    },
+    enter() { sc.start(); },
+    leave() { setTimeout(() => sc.stop(), 700); },
+    step(v) { show(v); }
+  };
+})();
+
+/* ---------- un cabezal que busca adjetivos ---------- */
+const ADJ = {
+  w: ['Una', 'criatura', 'azul', 'y', 'peluda', 'recorría', 'el', 'bosque', 'verde'],
+  k: [[0.05, 0.2, 0.8], [0.1, 0.5, -0.6], [0.95, 0.6, 0.1], [0, 0.1, 0.9], [0.9, 0.45, 0.15], [0.1, -0.1, -0.8], [0.05, -0.3, 0.85], [0.1, -0.6, -0.5], [0.95, -0.7, 0.1]],
+  q: { 1: [1.0, 0.75, 0], 7: [1.0, -0.8, 0] },
+  adj: [2, 4, 8]
+};
+IX['s-adj'] = (() => {
+  let sc, toks = [], bars;
+  const att = n => softmax(ADJ.k.map(k => 3 * (k[0] * ADJ.q[n][0] + k[1] * ADJ.q[n][1] + k[2] * ADJ.q[n][2])));
+  function show(v) {
+    toks.forEach((t, i) => { t.className = 'tok' + ((i === 1 || i === 7) && v >= 2 ? ' tgt' : ADJ.adj.includes(i) && v >= 3 ? ' hi' : ''); });
+    [1, 7].forEach(n => {
+      if (v >= 2) sc.vec('q' + n, [0, 0, 0], ADJ.q[n], { color: C.acc, width: 4, label: 'q(' + ADJ.w[n] + ')', bold: true, dx: 10, dy: n === 1 ? -10 : 18 });
+      else sc.fade('q' + n, 0);
+    });
+    ADJ.k.forEach((k, i) => {
+      const isAdj = ADJ.adj.includes(i);
+      if (v >= 3) sc.vec('k' + i, [0, 0, 0], k, { color: isAdj ? C.fg : C.zero, tcolor: isAdj ? C.fg : C.mut, width: isAdj ? 2.5 : 1.5, label: 'k(' + ADJ.w[i] + ')', dur: 700 + i * 60 });
+      else sc.fade('k' + i, 0);
+    });
+    bars.style.opacity = v >= 4 ? 1 : 0;
+  }
+  return {
+    init() {
+      const row = $('#adj-toks');
+      toks = ADJ.w.map(w => H('span', { class: 'tok' }, row, w));
+      sc = V3($('#adj-svg'), { axes: [['ADJETIVO', [1, 0, 0]], ['CERCA DE «CRIATURA»', [0, 1, 0]], ['OTROS RASGOS', [0, 0, 1]]], cx: 330, cy: 250, sc: 150, ext: 1.3, yaw: -0.4, pitch: 0.3 });
+      bars = $('#adj-bars'); bars.style.transition = 'opacity 500ms';
+      [1, 7].forEach(n => {
+        const a = att(n), top = a.map((x, i) => [x, i]).sort((p, q) => q[0] - p[0]).slice(0, 3);
+        const d = H('div', { class: 'small', style: 'margin:.2em 0' }, bars);
+        d.innerHTML = '<span class="acc">' + ADJ.w[n] + '</span> atiende a: ' + top.map(([x, i]) => '<strong>' + ADJ.w[i] + '</strong> ' + Math.round(x * 100) + ' %').join(' · ');
+      });
+    },
+    enter() { sc.start(); },
+    leave() { setTimeout(() => sc.stop(), 700); },
+    step(v) { show(v); }
+  };
+})();
+
+/* ---------- máscara causal ---------- */
+IX['s-mask'] = (() => {
+  const W = BANCO.sents[0].w, n = W.length;
+  const X = [[0.3, -0.2], [0.2, 0.3], [-1.2, 1.0], [0.4, -0.6], [0.3, 0.2], [-0.8, 0.9], [0.2, 0.25], [-1.3, 1.2]].map(p => [p[0] * 1.6, p[1] * 1.6]);
+  const S0 = X.map(a => X.map(b => a[0] * b[0] + a[1] * b[1]));
+  let masked = false, cells = [], txts = [], timer = 0;
+  const cs = 52, ox = 130, oy = 100;
+  function weights(m) { return S0.map((r, i) => softmax(r.map((s, j) => m && j > i ? -Infinity : s))); }
+  function paint(A, phase) {
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const k = i * n + j, fut = j > i;
+      if (masked && fut && phase === 'inf') { cells[k].setAttribute('fill', C.acc45); txts[k].textContent = '−∞'; txts[k].setAttribute('fill', C.fg); continue; }
+      const a = A[i][j];
+      cells[k].setAttribute('fill', heat(a / 0.6));
+      txts[k].textContent = Math.round(a * 100);
+      txts[k].setAttribute('fill', a > 0.25 ? C.bg : (masked && fut ? C.zero : C.fg));
+    }
+  }
+  function set(m, animate = true) {
+    masked = m; clearTimeout(timer);
+    $('#mk-on').classList.toggle('on', m); $('#mk-off').classList.toggle('on', !m);
+    if (m && animate && !RM.matches) { paint(weights(false), 'inf'); timer = setTimeout(() => paint(weights(true)), 900); }
+    else paint(weights(m));
+  }
+  return {
+    init(sl) {
+      const svg = $('#mk-svg');
+      const t1 = S('text', { x: ox + n * cs / 2, y: 22, 'text-anchor': 'middle', 'font-size': 14, fill: C.acc, 'font-weight': 700 }, svg); t1.textContent = 'KEY →  a quién se mira';
+      const t2 = S('text', { x: 24, y: oy + n * cs / 2, 'text-anchor': 'middle', 'font-size': 14, fill: C.acc, 'font-weight': 700, transform: `rotate(-90 24 ${oy + n * cs / 2})` }, svg); t2.textContent = 'QUERY ↓  quién mira';
+      const tp = S('text', { x: ox + n * cs + 16, y: oy - 14, 'font-size': 13, fill: C.mut }, svg); tp.textContent = 'debe predecir →';
+      W.forEach((w, i) => {
+        const t = S('text', { x: ox - 10, y: oy + i * cs + cs / 2 + 5, 'text-anchor': 'end', 'font-size': 14, fill: C.fg }, svg); t.textContent = w;
+        const u = S('text', { x: ox + i * cs + cs / 2 - 4, y: oy - 10, 'font-size': 13, fill: C.mut, transform: `rotate(-45 ${ox + i * cs + cs / 2 - 4} ${oy - 10})` }, svg); u.textContent = w;
+        const p = S('text', { x: ox + n * cs + 16, y: oy + i * cs + cs / 2 + 5, 'font-size': 14, fill: i < n - 1 ? C.acc : C.mut }, svg); p.textContent = i < n - 1 ? W[i + 1] : '(fin)';
+      });
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        cells.push(S('rect', { x: ox + j * cs + 1, y: oy + i * cs + 1, width: cs - 2, height: cs - 2, class: 'hm-cell' }, svg));
+        txts.push(S('text', { x: ox + j * cs + cs / 2, y: oy + i * cs + cs / 2 + 5, 'text-anchor': 'middle', 'font-size': 12, style: 'pointer-events:none' }, svg));
+      }
+      const cap = S('text', { x: ox + n * cs / 2, y: oy + n * cs + 26, 'text-anchor': 'middle', 'font-size': 13, fill: C.mut }, svg); cap.textContent = 'pesos en %; cada fila suma 100';
+      $('#mk-on').addEventListener('click', () => set(true));
+      $('#mk-off').addEventListener('click', () => set(false));
+      set(false, false);
+    },
+    step(v, s, d) { if (v >= 3 && !masked) set(true, !d.entering); if (v < 3 && masked) set(false, false); },
+    leave() { clearTimeout(timer); }
+  };
+})();
+
+/* ---------- cada cabezal propone un ΔE; la capa los suma al vector ---------- */
+IX['s-delta'] = (() => {
+  let sc;
+  const E = [0.55, 0.55, 0.55];
+  const D = [[0.55, 0.15, -0.25], [0.3, -0.35, 0.05], [0.2, -0.15, -0.2]];
+  const OFF = [[8, -12], [8, 22], [-112, 26]];
+  const LAB = ['ΔE cabezal 1', 'ΔE cabezal 2', 'ΔE cabezal H'];
+  function show(v) {
+    sc.vec('e', [0, 0, 0], E, { label: 'E(banco)', op: v >= 5 ? 0.4 : 1, dx: -84, dy: -6 });
+    let p = E;
+    D.forEach((d, h) => {
+      const q = add3(p, d);
+      if (v >= h + 2) sc.vec('d' + h, p, q, { color: C.acc, dash: '6 5', width: 2.5, label: LAB[h], dx: OFF[h][0], dy: OFF[h][1], op: v >= 5 ? 0.55 : 1 });
+      else sc.fade('d' + h, 0);
+      p = q;
+    });
+    if (v >= 5) sc.vec('y', [0, 0, 0], p, { color: C.acc, width: 4.5, label: 'E′ = E + Σ ΔE', bold: true, dx: 12, dy: -18 });
+    else sc.fade('y', 0);
+  }
+  return {
+    init() { sc = V3($('#dl-svg'), { axes: [['BANCO DE PECES', [1, 0, 0]], ['ASIENTO', [0, 1, 0]], ['ENTIDAD FINANCIERA', [0, 0, 1]]], cx: 360, cy: 410, sc: 270, ext: 1.4 }); },
+    enter() { sc.start(); },
+    leave() { setTimeout(() => sc.stop(), 700); },
+    step(v) { show(v); }
   };
 })();
 document.addEventListener('DOMContentLoaded', () => {
