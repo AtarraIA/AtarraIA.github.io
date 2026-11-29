@@ -182,3 +182,6 @@ Ciencias de la Computación
 
 [rag.carrera.david]
 Ingeniería de Sistemas
+
+[rag.carrera.kelineth]
+Ciencias de la Computación

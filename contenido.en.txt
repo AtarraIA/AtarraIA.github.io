@@ -293,3 +293,6 @@ Computer Science
 
 [rag.carrera.david]
 Systems Engineering
+
+[rag.carrera.kelineth]
+Computer Science
