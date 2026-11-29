@@ -28,8 +28,15 @@
   --f-body:'Archivo', system-ui, sans-serif;
   --poster:clamp(5rem, calc(var(--sw) * .16), 15rem);
   --poster-lh:.85;
+  /* Jerarquía de texto (5 niveles, de mayor a menor):
+     N1 cartel ............ Anton, --poster (portada y portadas de sección)
+     N2 subtítulo/etiqueta  --sub para el subtítulo de portada; --label para ‹ SECCIÓN › y la firma ATARRAIA
+     N3 cuerpo ............ --body: todo enunciado principal y sus fórmulas
+     N4 apoyo ............. --small: aclaraciones, hipótesis de tarjeta, subtítulos de portada de sección, expositor
+     N5 meta .............. --meta: instrucciones de uso, «Tomado de», leyendas de ejes y símbolos de tarjeta */
+  --sub:2.1rem;
   --body:1.6rem; --body-lh:1.3;
-  --label:1.3rem; --sublabel:.95rem; --small:1.15rem; --tiny:.95rem;
+  --label:1.3rem; --sublabel:.95rem; --small:1.25rem; --meta:.95rem; --tiny:var(--meta);
   --math:1.25em;
   --col:62ch;
   --rule:3px;
@@ -87,7 +94,7 @@ p{margin:.45em 0}
 .numeral{font-family:var(--f-poster);font-size:var(--poster);line-height:var(--poster-lh);color:var(--fg);margin:0 0 .12em}
 .numeral.run{animation:clipIn var(--t-cover) var(--ease) both}
 .cover .label{margin-bottom:1.2em}
-.cover-sub{color:var(--mut);text-align:center;max-width:46ch;margin:0 auto}
+.cover-sub{color:var(--mut);font-size:var(--small);text-align:center;max-width:46ch;margin:0 auto}
 
 /* ---------- revelado con atenuación ---------- */
 [data-step]{opacity:0;transition:color var(--t-dim) var(--ease)}
@@ -120,7 +127,8 @@ p{margin:.45em 0}
 .card .name{font-weight:700;font-variation-settings:"wdth" 112;margin:0 0 .35em}
 .card .hyp{margin:.2em 0}
 .card .formula{text-align:center;margin:.5em 0}
-.card .sym{color:var(--mut);font-size:var(--small);margin:.45em 0 0;line-height:1.35}
+.card .hyp{font-size:var(--small)}
+.card .sym{color:var(--mut);font-size:var(--meta);margin:.45em 0 0;line-height:1.35}
 .card .sym .katex{font-size:1.12em}
 
 /* viñetas (solo donde el PDF las usa) */
@@ -177,7 +185,7 @@ svg text{font-family:var(--f-body);font-variation-settings:"wdth" 112}
 .dimlab{color:var(--mut);font-size:var(--tiny);text-align:center}
 
 /* pie y barra */
-.src{position:absolute;left:var(--mx);right:var(--mx);bottom:56px;margin:0;text-align:center;color:var(--mut);font-size:.8rem;line-height:1.3}
+.src{position:absolute;left:var(--mx);right:var(--mx);bottom:56px;margin:0;text-align:center;color:var(--mut);font-size:calc(var(--meta) * .92);line-height:1.3}
 .src em{font-style:italic}
 .notes{display:none}
 #bar{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:.7em;color:var(--mut);font-size:.85rem;font-variant-numeric:tabular-nums;z-index:5;user-select:none}
@@ -246,8 +254,12 @@ body.ov-open #ov{display:block}
 
 /* ---------- piezas específicas ---------- */
 .bgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tsub{font-variation-settings:"wdth" 112;font-weight:500;color:var(--fg);font-size:1.6rem;margin:.55em 0 .9em;text-align:center}
-.tmeta{color:var(--mut);font-size:var(--small);text-align:center;margin:.9em 0 0;line-height:1.5}
+.tsub{font-variation-settings:"wdth" 112;font-weight:400;color:var(--fg);font-size:var(--sub);margin:.7em 0 0;text-align:center;letter-spacing:.01em}
+.tfoot{position:absolute;left:0;right:0;bottom:84px;text-align:center}
+#s-portada .main{justify-content:flex-start;padding-top:8px}
+.tfoot .tmeta{margin-top:.6em}
+.tsig{font-size:var(--label)}
+.tmeta{color:var(--mut);font-size:var(--small);text-align:center;margin:.8em 0 0;line-height:1.4}
 .tmeta b{color:var(--fg);font-weight:600}
 .hist-svg text,.hist-svg circle{fill:currentColor}
 .hist-svg .acc{fill:currentColor}
@@ -328,8 +340,10 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
   <div class="main">
     <h1 class="poster" aria-label="Multi-head self-attention"><span class="pline">MULTI-HEAD</span><span class="pline">SELF-</span><span class="pline">ATTENTION</span></h1>
     <p class="tsub">y codificación posicional</p>
-    <p class="spread" style="font-size:1.5rem">ATARRAIA</p>
-    <p class="tmeta">Grupo de estudio · Universidad Nacional de Colombia, sede Medellín<br>Expone: <b>Santiago Abelardo Salcedo Rodríguez</b></p>
+  </div>
+  <div class="tfoot">
+    <p class="spread tsig">ATARRAIA</p>
+    <p class="tmeta">Expone: <b>Santiago Abelardo Salcedo Rodríguez</b></p>
   </div>
   <aside class="notes">
     <p><b>Apertura.</b> Presentarse y recordar la sesión anterior (embeddings: geometría y búsqueda). Hoy damos el paso siguiente: cómo un vector deja de ser fijo y pasa a depender de su contexto.</p>
@@ -1174,7 +1188,7 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
         <div style="text-align:center;margin-top:.8em">
           <div class="small mut">capas: $12\,L\,D^2$ <span id="pc-a" style="color:var(--fg)"></span></div>
           <div class="small mut">embeddings: $50\,257\cdot D$ <span id="pc-e" style="color:var(--fg)"></span></div>
-          <div style="font-size:2.4rem;margin-top:.3em" class="acc" id="pc-t"></div>
+          <div style="font-size:var(--sub);margin-top:.3em" class="acc" id="pc-t"></div>
           <div class="small mut">parámetros en total (aprox.)</div>
         </div>
         <p class="howto">Elija un modelo o mueva $D$ y el número de capas. Con los valores de GPT-3 la cuenta da unos 175 mil millones; con los de GPT-2 pequeño, unos 124 millones. Esc devuelve el control.</p>
@@ -1394,17 +1408,17 @@ body.light #stage,body.light #notes,body.light #ov{filter:invert(1) hue-rotate(1
   <h2 class="label">Referencias</h2>
   <div class="main">
     <div class="grid">
-      <div class="g1-5 small" style="font-size:1rem">
+      <div class="g1-5 small">
         <p data-step="1">Bishop, C. M. y Bishop, H. (2024). <em>Deep Learning: Foundations and Concepts</em>. Springer. Cap. 12, §12.1, pp. 357–374.</p>
         <p data-step="1">Vaswani, A. <em>et al.</em> (2017). Attention Is All You Need. <em>NeurIPS</em>.</p>
         <p data-step="1">Bahdanau, D., Cho, K. y Bengio, Y. (2014). Neural Machine Translation by Jointly Learning to Align and Translate. arXiv:1409.0473.</p>
         <p data-step="1">Radford, A. <em>et al.</em> (2019). Language Models are Unsupervised Multitask Learners. OpenAI.</p>
         <p data-step="1">Brown, T. B. <em>et al.</em> (2020). Language Models are Few-Shot Learners. <em>NeurIPS</em>.</p>
         <p data-step="1" class="mut">Animaciones inspiradas en 3Blue1Brown, repositorio <span class="nomath">3b1b/videos</span>, carpeta <span class="nomath">_2024/transformers</span>.</p>
-        <p data-step="2" style="margin-top:1.2em"><span class="spread" style="font-size:1.1rem">ATARRAIA</span></p>
+        <p data-step="2" style="margin-top:1.2em"><span class="spread tsig">ATARRAIA</span></p>
       </div>
       <div class="g6-12 ix" data-step="1" data-keep tabindex="-1" style="text-align:center">
-        <div id="b3d-sent" style="height:2.6em;font-size:1.25rem;display:flex;align-items:center;justify-content:center"></div>
+        <div id="b3d-sent" style="height:2.6em;font-size:var(--body);display:flex;align-items:center;justify-content:center"></div>
         <svg class="svgfig" id="b3d" viewBox="0 0 760 560" width="760" height="560" style="margin:0 auto;cursor:grab"></svg>
         <p class="howto">El vector fijo de «banco» (blanco) entra al transformer y sale como representación enriquecida (amarillo), en la dirección del sentido que pide la oración. Arrastre para girar la escena.</p>
       </div>
@@ -2629,8 +2643,8 @@ IX['s-portada'] = (() => {
           g.beginPath(); g.moveTo(A[0], A[1]); g.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], B[0], B[1]);
           const hot = a[j] > 0.42 && wave > 0.55;
           g.strokeStyle = hot ? C.acc : C.zero;
-          g.globalAlpha = (hot ? 0.55 : 0.28) * (0.35 + 0.65 * wave) * Math.min(1, a[j] * 2.2);
-          g.lineWidth = (2 + 16 * a[j]) * A[2];
+          g.globalAlpha = (hot ? 0.32 : 0.22) * (0.35 + 0.65 * wave) * Math.min(1, a[j] * 2.2);
+          g.lineWidth = (2 + 10 * a[j]) * A[2];
           g.stroke();
         }
       }
