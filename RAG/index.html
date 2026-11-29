@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG – AtarraIA</title>
+  <meta name="description" content="RAG: un sistema al que le puedes preguntar sobre la Universidad Nacional de Colombia sede Medellín, hecho por el semillero AtarraIA." />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=2026-11-28-rag2" />
+</head>
+<body class="pagina-rag">
+
+  <!-- ── NAV ──────────────────────────────── -->
+  <nav class="site-nav velo">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/">ATARRA<span class="gold">IA</span></a>
+      <ul class="nav-links">
+        <li><a href="/#inicio" data-txt="nav.inicio">inicio</a></li>
+        <li><a href="/#semestre" data-txt="nav.semestre">2026-2</a></li>
+        <li><a href="/#cronograma" data-txt="nav.cronograma">cronograma</a></li>
+        <li><a href="/#presentaciones" data-txt="nav.presentaciones">presentaciones</a></li>
+        <li><a href="/#playgrounds" data-txt="nav.playgrounds">playgrounds</a></li>
+        <li><a href="/RAG/" data-txt="nav.rag" aria-current="page">RAG</a></li>
+        <li><button type="button" class="lang-toggle" id="lang-toggle" lang="en" aria-label="Read this page in English">EN</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── PROYECTO: RAG ────────────────────── -->
+  <section id="rag">
+    <h2 class="section-heading" data-txt="titulo.rag"><span class="gold">R</span> A G</h2>
+    <div class="about-text" data-txt-parrafos="texto.rag">
+      <p>¿Alguna vez has tenido una duda administrativa en la U y no has sabido cómo resolverla? ¿Preguntas por los grupos de WhatsApp y nadie te responde? ¿Buscas la información en las páginas de la U y no la encuentras?</p>
+      <p>En el semillero estamos diseñando una solución a estos problemas: un RAG, un sistema que tiene el contexto de todas las cosas de la universidad que son de interés para la comunidad, y al cual le puedes hacer preguntas, como a un chatbot. A continuación encuentras a los miembros del semillero que están trabajando en este proyecto:</p>
+    </div>
+    <div class="members-grid">
+    <figure class="member">
+      <div class="member-photo member-initials" aria-hidden="true">RC</div>
+      <figcaption>
+        <span class="member-name">Ramon Colmenares</span>
+        <span class="member-program" data-txt="rag.carrera.ramon">Ciencias de la Computación</span>
+      </figcaption>
+    </figure>
+    <figure class="member">
+      <img class="member-photo" src="gustavo.jpg" alt="Gustavo Andrés Bermeo Murcia" loading="lazy" />
+      <figcaption>
+        <span class="member-name">Gustavo Andrés Bermeo Murcia</span>
+        <span class="member-program" data-txt="rag.carrera.gustavo">Ingeniería de Control</span>
+      </figcaption>
+    </figure>
+    <figure class="member">
+      <div class="member-photo member-initials" aria-hidden="true">NM</div>
+      <figcaption>
+        <span class="member-name">Nicolas Meza Ortega</span>
+        <span class="member-program" data-txt="rag.carrera.nicolas">Ingeniería de Sistemas</span>
+      </figcaption>
+    </figure>
+    <figure class="member">
+      <img class="member-photo" src="thomas.jpg" alt="Thomas Martinez Velasquez" loading="lazy" />
+      <figcaption>
+        <span class="member-name">Thomas Martinez Velasquez</span>
+        <span class="member-program" data-txt="rag.carrera.thomas">Ciencias de la Computación</span>
+      </figcaption>
+    </figure>
+    <figure class="member">
+      <img class="member-photo" src="david%20duque.jpg" alt="David Duque Díaz" loading="lazy" />
+      <figcaption>
+        <span class="member-name">David Duque Díaz</span>
+        <span class="member-program" data-txt="rag.carrera.david">Ingeniería de Sistemas</span>
+      </figcaption>
+    </figure>
+    <figure class="member">
+      <img class="member-photo" src="kelly.jpg" alt="Kelineth Fuentes Agualimpia" loading="lazy" />
+      <figcaption>
+        <span class="member-name">Kelineth Fuentes Agualimpia</span>
+        <span class="member-program" data-txt="rag.carrera.kelineth">Ciencias de la Computación</span>
+      </figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────── -->
+  <footer>
+    <p data-txt="footer">Atarraia – Semillero de Redes Neuronales · Universidad Nacional de Colombia, Sede Medellín · 2026-2</p>
+  </footer>
+
+  <script>
+    /* Los textos salen de /contenido.txt y /contenido.en.txt, igual que en la portada. */
+    let CONTENIDO = {};
+    function parseContenido(text) {
+      const blocks = {};
+      let key = null, lines = [];
+      const flush = () => { if (key !== null) blocks[key] = lines.join('\n').trim(); };
+
+      text.split(/\r?\n/).forEach(raw => {
+        if (/^\s*#/.test(raw)) return;                 // comentario
+        const header = raw.match(/^\[([^\]]+)\]\s*$/); // [etiqueta]
+        if (header) { flush(); key = header[1].trim(); lines = []; return; }
+        if (key !== null) lines.push(raw);
+      });
+      flush();
+      return blocks;
+    }
+
+    const escapeHtml = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+    /* *dorado*, **dorado grande**, [texto](enlace) */
+    function renderInline(text) {
+      return escapeHtml(text)
+        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,
+                 (_, label, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`)
+        .replace(/\*\*([^*]+)\*\*/g, '<span class="gold-highlight">$1</span>')
+        .replace(/\*([^*]+)\*/g, '<span class="gold">$1</span>');
+    }
+
+    /* Los títulos de sección van con las letras separadas: "s o b r e" */
+    function renderHeading(text) {
+      const chars = [];
+      let gold = false;
+      for (const c of text) {
+        if (c === '*') { gold = !gold; continue; }
+        chars.push({ c, gold });
+      }
+      const words = [];
+      let word = [];
+      chars.forEach(ch => {
+        if (ch.c === ' ') { if (word.length) { words.push(word); word = []; } }
+        else word.push(ch);
+      });
+      if (word.length) words.push(word);
+
+      return words.map(w => w.map(ch =>
+        ch.gold ? `<span class="gold">${escapeHtml(ch.c)}</span>` : escapeHtml(ch.c)
+      ).join(' ')).join(' &nbsp; ');
+    }
+
+    function applyContenido(blocks) {
+      document.querySelectorAll('[data-txt]').forEach(el => {
+        const value = blocks[el.dataset.txt];
+        if (!value) return;
+        el.innerHTML = el.classList.contains('section-heading')
+          ? renderHeading(value)
+          : renderInline(value);
+      });
+
+      document.querySelectorAll('[data-txt-parrafos]').forEach(el => {
+        const value = blocks[el.dataset.txtParrafos];
+        if (!value) return;
+        el.innerHTML = value.split(/\n\s*\n/)
+          .map(par => par.replace(/\s*\n\s*/g, ' ').trim())
+          .filter(Boolean)
+          .map(par => `<p>${renderInline(par)}</p>`)
+          .join('');
+      });
+
+      document.querySelectorAll('[data-txt-lista]').forEach(el => {
+        const value = blocks[el.dataset.txtLista];
+        if (!value) return;
+        const items = value.split(/\r?\n/)
+          .map(line => line.replace(/^\s*-\s*/, '').trim())
+          .filter(Boolean);
+        if (!items.length) return;
+        const tag = (el.tagName === 'UL' || el.tagName === 'OL') ? 'li' : 'p';
+        const cls = el.dataset.txtClase ? ` class="${el.dataset.txtClase}"` : '';
+        el.innerHTML = items.map(item => `<${tag}${cls}>${renderInline(item)}</${tag}>`).join('');
+      });
+    }
+
+
+    const TEXTOS_HTML = new Map();
+    document.querySelectorAll('[data-txt], [data-txt-parrafos], [data-txt-lista]')
+      .forEach(el => TEXTOS_HTML.set(el, el.innerHTML));
+    const TITULO_HTML = document.title;
+    const ARCHIVOS = { es: '/contenido.txt', en: '/contenido.en.txt' };
+    const CARGADOS = {};
+    let IDIOMA = 'es';
+
+    async function leerContenido(idioma) {
+      if (!CARGADOS[idioma]) {
+        try {
+          const res = await fetch(ARCHIVOS[idioma], { cache: 'no-store' });
+          CARGADOS[idioma] = res.ok ? parseContenido(await res.text()) : {};
+        } catch (e) {
+          CARGADOS[idioma] = {};
+        }
+      }
+      return CARGADOS[idioma];
+    }
+
+    async function setIdioma(idioma) {
+      CONTENIDO = await leerContenido(idioma);
+      IDIOMA = idioma;
+      TEXTOS_HTML.forEach((html, el) => { el.innerHTML = html; });
+      applyContenido(CONTENIDO);
+      document.documentElement.lang = idioma;
+      document.title = CONTENIDO['pagina.rag.titulo'] || TITULO_HTML;
+      /* los enlaces del menú llevan el idioma a la portada */
+      document.querySelectorAll('.site-nav a[href^="/"]').forEach(a => {
+        const url = new URL(a.getAttribute('href'), location.origin);
+        if (idioma === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+        a.href = url.pathname + url.search + url.hash;
+      });
+      const boton = document.getElementById('lang-toggle');
+      const otro = idioma === 'en' ? 'es' : 'en';
+      boton.textContent = otro.toUpperCase();
+      boton.lang = otro;
+      boton.setAttribute('aria-label', otro === 'en' ? 'Read this page in English' : 'Ver la página en español');
+    }
+
+    function idiomaInicial() {
+      const pedido = new URLSearchParams(location.search).get('lang');
+      if (pedido in ARCHIVOS) return pedido;
+      try { return localStorage.getItem('atarraia-idioma') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; }
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      const nuevo = IDIOMA === 'en' ? 'es' : 'en';
+      try { localStorage.setItem('atarraia-idioma', nuevo); } catch (e) {}
+      const url = new URL(location.href);
+      if (nuevo === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+      setIdioma(nuevo);
+    });
+
+    setIdioma(idiomaInicial());
+  </script>
+</body>
+</html>

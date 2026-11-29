@@ -271,6 +271,9 @@ AtarraIA – Neural Networks Research Group · Universidad Nacional de Colombia,
 [nav.rag]
 RAG
 
+[pagina.rag.titulo]
+RAG – AtarraIA
+
 [titulo.rag]
 *R*AG
 

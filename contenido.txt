@@ -160,6 +160,9 @@ Atarraia – Semillero de Redes Neuronales · Universidad Nacional de Colombia, 
 [nav.rag]
 RAG
 
+[pagina.rag.titulo]
+RAG – AtarraIA
+
 [titulo.rag]
 *R*AG
 

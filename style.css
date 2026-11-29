@@ -672,6 +672,10 @@ footer a:hover { text-decoration: underline; }
 
 /* ── PROYECTO RAG: INTEGRANTES ─────────────── */
 #rag .section-heading { text-transform: none; }
+/* la página del RAG no tiene encabezado: el menú ocupa su lugar (aunque en móvil tenga dos líneas) */
+.pagina-rag .site-nav { position: sticky; }
+.pagina-rag #rag { min-height: calc(100vh - 140px); }
+.nav-links a[aria-current="page"] { color: var(--gold); }
 
 .members-grid {
   display: flex;
