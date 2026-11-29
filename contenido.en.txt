@@ -169,6 +169,9 @@ Previous semesters
 [titulo.presentaciones]
 talks
 
+[presentacion.descripcion]
+Description
+
 [presentacion.abrir]
 Open talk →
 

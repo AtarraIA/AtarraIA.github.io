@@ -188,3 +188,6 @@ Ingeniería de Sistemas
 
 [rag.carrera.kelineth]
 Ciencias de la Computación
+
+[presentacion.descripcion]
+Descripción

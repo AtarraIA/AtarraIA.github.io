@@ -6,7 +6,7 @@
   <title>AtarraIA – Semillero de Redes Neuronales</title>
   <meta name="description" content="Semillero de redes neuronales, deep learning e inteligencia artificial en la Universidad Nacional de Colombia sede Medellín." />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2026-11-28-rag2" />
+  <link rel="stylesheet" href="style.css?v=2026-11-28-pres" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
@@ -17,9 +17,9 @@
       <a class="nav-logo" href="#inicio">ATARRA<span class="gold">IA</span></a>
       <ul class="nav-links">
         <li><a href="#inicio" data-txt="nav.inicio">inicio</a></li>
+        <li><a href="#presentaciones" data-txt="nav.presentaciones">presentaciones</a></li>
         <li><a href="#semestre" data-txt="nav.semestre">2026-2</a></li>
         <li><a href="#cronograma" data-txt="nav.cronograma">cronograma</a></li>
-        <li><a href="#presentaciones" data-txt="nav.presentaciones">presentaciones</a></li>
         <li><a href="#playgrounds" data-txt="nav.playgrounds">playgrounds</a></li>
         <li><a href="RAG/" data-txt="nav.rag">RAG</a></li>
         <li><button type="button" class="lang-toggle" id="lang-toggle" lang="en" aria-label="Read this page in English">EN</button></li>
@@ -47,6 +47,154 @@
       <div class="hero-subtitle" data-txt="hero.subtitulo">Semillero de Redes Neuronales</div>
     </div>
   </header>
+
+  <!-- ── PRESENTACIONES ───────────────────── -->
+  <section id="presentaciones">
+  <h2 class="section-heading" data-txt="titulo.presentaciones">p r e s e n t a c i o n e s</h2>
+  <div class="cards-grid cards-grandes">
+
+    <article class="card card-grande">
+      <a class="card-media" href="intro-semillero/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="card-img" src="lenguaje/previews/intro-semillero.jpg" width="800" height="450" loading="lazy" alt="Portada: ATARRAIA, Semillero de Redes Neuronales, sobre una red de nodos dorados" /></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="intro-semillero/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.intro.titulo">Introducción al semillero</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.intro.desc">Qué es AtarraIA: el cambio de paradigma de las redes neuronales, sus aplicaciones, nuestras sesiones y eventos. Animada con manim; usa las flechas para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="intro-semillero/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="redes-neuronales/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="card-img" src="lenguaje/previews/redes-neuronales.jpg" width="800" height="450" loading="lazy" alt="Portada: el logo de ATARRAIA junto a un código QR" /></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="redes-neuronales/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.redes.titulo">Redes neuronales</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.redes.desc">De una neurona a una red: MNIST, entrenamiento, XOR, cómo la red transforma el espacio, autoencoders, representaciones y las visualizaciones de InceptionV1. Usa la barra de abajo, las flechas o desliza en el celular para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="redes-neuronales/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="convolucion/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="card-img" src="lenguaje/previews/convolucion.jpg" width="800" height="450" loading="lazy" alt="Portada: Convolución, un kernel se desliza sobre la imagen" /></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="convolucion/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.convolucion.titulo">Convolución</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.convolucion.desc">Cómo un kernel se desliza sobre una imagen: el producto punto en una ventana, el mapa de características y los filtros Sobel-X y Sobel-Y aplicados a una foto real. Animada con manim; usa las flechas para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="convolucion/index.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/tenemos-que-hablar.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><video class="card-img" src="lenguaje/previews/tenemos-que-hablar.mp4" poster="lenguaje/previews/tenemos-que-hablar.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Un modelo de lenguaje completando «A caballo regalado no se le mira el…»"></video></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/tenemos-que-hablar.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.lenguaje.titulo">Tenemos que hablar</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.lenguaje.desc">Seminario de Lenguaje y LLM: de ELIZA a los agentes, con animaciones para cada idea. Usa la barra de abajo o las flechas para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/tenemos-que-hablar.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/tokenizacion.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><video class="card-img" src="lenguaje/previews/tokenizacion.mp4" poster="lenguaje/previews/tokenizacion.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="BPE paso a paso: el corpus partido en tokens"></video></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/tokenizacion.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.tokenizacion.titulo">Tokenización</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.tokenizacion.desc">Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/tokenizacion.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/informacion-entropia-lenguaje.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="card-img" src="lenguaje/previews/informacion-entropia-lenguaje.jpg" width="800" height="450" loading="lazy" alt="Portada: Información, Entropía y Lenguaje sobre un cielo estrellado" /></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/informacion-entropia-lenguaje.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.entropia.titulo">Información, Entropía &amp; Lenguaje</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.entropia.desc">Del Disco de Oro del Voyager y el mensaje de Arecibo a la ley de Zipf y los órdenes entrópicos de Shannon: cómo medir si un púlsar, una ráfaga de radio o el canto de una ballena tienen la estructura de un lenguaje.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/informacion-entropia-lenguaje.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/ngramas.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><video class="card-img" src="lenguaje/previews/ngramas.mp4" poster="lenguaje/previews/ngramas.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Laboratorio de modelos: texto generado con N-gramas"></video></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/ngramas.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.ngramas.titulo">N-gramas</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.ngramas.desc">Modelos de lenguaje de N-gramas: el lenguaje como proceso estocástico, la asunción de Markov, cómo estimar probabilidades contando, la perplejidad y el suavizado, con un playground de bigramas y un laboratorio para generar texto.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/ngramas.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/coocurrencias.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><video class="card-img" src="lenguaje/previews/coocurrencias.mp4" poster="lenguaje/previews/coocurrencias.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Los versos de Zhuangzi sobre una nube de embeddings"></video></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/coocurrencias.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.coocurrencias.titulo">Embeddings</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.coocurrencias.desc">Embeddings contando vecinos: el vocabulario de un corpus real (chats de la UNAL, Wikipedia, subtítulos, Reddit y literatura colombiana), la matriz de coocurrencia columna a columna, la similitud coseno entre dos palabras y las columnas proyectadas con PCA y UMAP.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/coocurrencias.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/geometria-busqueda.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><video class="card-img" src="lenguaje/previews/geometria-busqueda.mp4" poster="lenguaje/previews/geometria-busqueda.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Un recorrido por la red profunda que predice el siguiente token del Quijote"></video></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/geometria-busqueda.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.geometria.titulo">Embeddings: geometría y búsqueda</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.geometria.desc">Por qué caben más conceptos que dimensiones: ángulos entre vectores al azar, choques y capacidad. Luego un modelo de lenguaje del Quijote que corre en el navegador con sus pesos reales: cortarlo por capas, mirar sus neuronas y medir la dimensionalidad de cada token. Usa la barra de abajo o las flechas para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/geometria-busqueda.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+    <article class="card card-grande">
+      <a class="card-media" href="lenguaje/multi-head-self-attention.html" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="card-img" src="lenguaje/previews/multi-head-self-attention.jpg" width="800" height="450" loading="lazy" alt="Portada: Multi-head self-attention y codificación posicional, sobre un esquema animado de un transformer"></a>
+      <div class="card-body">
+        <h3 class="card-title"><a href="lenguaje/multi-head-self-attention.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.atencion.titulo">Multi-head self-attention y codificación posicional</a></h3>
+        <details class="card-detalle">
+          <summary data-txt="presentacion.descripcion">Descripción</summary>
+          <p class="card-desc" data-txt="presentacion.atencion.desc">Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3. Usa la barra de abajo o las flechas para avanzar.</p>
+        </details>
+      </div>
+      <div class="card-footer">
+        <a class="card-link" href="lenguaje/multi-head-self-attention.html" target="_blank" rel="noopener noreferrer" data-txt="presentacion.abrir">Abrir presentación →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
 
   <!-- ── SOBRE NOSOTROS ───────────────────── -->
   <section id="sobre">
@@ -153,118 +301,6 @@
   </section>
 
   <!-- ── PLAYGROUNDS ──────────────────────── -->
-  <section id="presentaciones">
-  <h2 class="section-heading" data-txt="titulo.presentaciones">p r e s e n t a c i o n e s</h2>
-  <div class="cards-grid">
-
-    <a class="card" href="intro-semillero/index.html" target="_blank" rel="noopener noreferrer">
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.intro.titulo">Introducción al semillero</h3>
-        <p class="card-desc" data-txt="presentacion.intro.desc">Qué es AtarraIA: el cambio de paradigma de las redes neuronales, sus aplicaciones, nuestras sesiones y eventos. Animada con manim; usa las flechas para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="redes-neuronales/index.html" target="_blank" rel="noopener noreferrer">
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.redes.titulo">Redes neuronales</h3>
-        <p class="card-desc" data-txt="presentacion.redes.desc">De una neurona a una red: MNIST, entrenamiento, XOR, cómo la red transforma el espacio, autoencoders, representaciones y las visualizaciones de InceptionV1. Usa la barra de abajo, las flechas o desliza en el celular para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="convolucion/index.html" target="_blank" rel="noopener noreferrer">
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.convolucion.titulo">Convolución</h3>
-        <p class="card-desc" data-txt="presentacion.convolucion.desc">Cómo un kernel se desliza sobre una imagen: el producto punto en una ventana, el mapa de características y los filtros Sobel-X y Sobel-Y aplicados a una foto real. Animada con manim; usa las flechas para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/tenemos-que-hablar.html" target="_blank" rel="noopener noreferrer">
-      <video class="card-img" src="lenguaje/previews/tenemos-que-hablar.mp4" poster="lenguaje/previews/tenemos-que-hablar.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Un modelo de lenguaje completando «A caballo regalado no se le mira el…»"></video>
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.lenguaje.titulo">Tenemos que hablar</h3>
-        <p class="card-desc" data-txt="presentacion.lenguaje.desc">Seminario de Lenguaje y LLM: de ELIZA a los agentes, con animaciones para cada idea. Usa la barra de abajo o las flechas para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/tokenizacion.html" target="_blank" rel="noopener noreferrer">
-      <video class="card-img" src="lenguaje/previews/tokenizacion.mp4" poster="lenguaje/previews/tokenizacion.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="BPE paso a paso: el corpus partido en tokens"></video>
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.tokenizacion.titulo">Tokenización</h3>
-        <p class="card-desc" data-txt="presentacion.tokenizacion.desc">Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/informacion-entropia-lenguaje.html" target="_blank" rel="noopener noreferrer">
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.entropia.titulo">Información, Entropía &amp; Lenguaje</h3>
-        <p class="card-desc" data-txt="presentacion.entropia.desc">Del Disco de Oro del Voyager y el mensaje de Arecibo a la ley de Zipf y los órdenes entrópicos de Shannon: cómo medir si un púlsar, una ráfaga de radio o el canto de una ballena tienen la estructura de un lenguaje.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/ngramas.html" target="_blank" rel="noopener noreferrer">
-      <video class="card-img" src="lenguaje/previews/ngramas.mp4" poster="lenguaje/previews/ngramas.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Laboratorio de modelos: texto generado con N-gramas"></video>
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.ngramas.titulo">N-gramas</h3>
-        <p class="card-desc" data-txt="presentacion.ngramas.desc">Modelos de lenguaje de N-gramas: el lenguaje como proceso estocástico, la asunción de Markov, cómo estimar probabilidades contando, la perplejidad y el suavizado, con un playground de bigramas y un laboratorio para generar texto.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/coocurrencias.html" target="_blank" rel="noopener noreferrer">
-      <video class="card-img" src="lenguaje/previews/coocurrencias.mp4" poster="lenguaje/previews/coocurrencias.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Los versos de Zhuangzi sobre una nube de embeddings"></video>
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.coocurrencias.titulo">Embeddings</h3>
-        <p class="card-desc" data-txt="presentacion.coocurrencias.desc">Embeddings contando vecinos: el vocabulario de un corpus real (chats de la UNAL, Wikipedia, subtítulos, Reddit y literatura colombiana), la matriz de coocurrencia columna a columna, la similitud coseno entre dos palabras y las columnas proyectadas con PCA y UMAP.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/geometria-busqueda.html" target="_blank" rel="noopener noreferrer">
-      <video class="card-img" src="lenguaje/previews/geometria-busqueda.mp4" poster="lenguaje/previews/geometria-busqueda.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Un recorrido por la red profunda que predice el siguiente token del Quijote"></video>
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.geometria.titulo">Embeddings: geometría y búsqueda</h3>
-        <p class="card-desc" data-txt="presentacion.geometria.desc">Por qué caben más conceptos que dimensiones: ángulos entre vectores al azar, choques y capacidad. Luego un modelo de lenguaje del Quijote que corre en el navegador con sus pesos reales: cortarlo por capas, mirar sus neuronas y medir la dimensionalidad de cada token. Usa la barra de abajo o las flechas para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-    <a class="card" href="lenguaje/multi-head-self-attention.html" target="_blank" rel="noopener noreferrer">
-      <img class="card-img" src="lenguaje/previews/multi-head-self-attention.jpg" width="800" height="450" loading="lazy" alt="Portada: Multi-head self-attention y codificación posicional, sobre un esquema animado de un transformer">
-      <div class="card-body">
-        <h3 class="card-title" data-txt="presentacion.atencion.titulo">Multi-head self-attention y codificación posicional</h3>
-        <p class="card-desc" data-txt="presentacion.atencion.desc">Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3. Usa la barra de abajo o las flechas para avanzar.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-link" data-txt="presentacion.abrir">Abrir presentación →</span>
-      </div>
-    </a>
-
-  </div>
-</section>
 
 
   <section id="playgrounds">

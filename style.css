@@ -746,6 +746,48 @@ footer a:hover { text-decoration: underline; }
   font-size: 0.82rem;
 }
 
+/* ── PRESENTACIONES: tarjetas grandes al inicio ── */
+section#presentaciones { max-width: 1400px; }
+
+.cards-grandes {
+  grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr));
+  gap: 2.25rem;
+  align-items: start;   /* abrir una descripción no estira la tarjeta vecina */
+}
+
+.card-grande .card-media { display: block; overflow: hidden; }
+.card-grande .card-img { transition: transform 0.4s ease; }
+.card-grande:hover .card-img { transform: scale(1.02); }
+
+.card-grande .card-title { font-size: 1.35rem; margin-bottom: 0.6rem; }
+.card-grande .card-title a { color: inherit; text-decoration: none; }
+.card-grande .card-title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* la descripción, plegada */
+.card-detalle summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  user-select: none;
+}
+.card-detalle summary::-webkit-details-marker { display: none; }
+.card-detalle summary::before {
+  content: "▸";
+  color: var(--gold);
+  transition: transform 0.2s ease;
+}
+.card-detalle[open] summary::before { transform: rotate(90deg); }
+.card-detalle summary:hover { color: var(--text); }
+.card-detalle .card-desc { margin-top: 0.8rem; font-size: 0.95rem; }
+
+.card-grande .card-link { text-decoration: none; display: inline-block; }
+
 /* ── CRONOGRAMA EN PANTALLAS ANGOSTAS ──────── */
 @media (max-width: 760px) {
   /* Cada sesión se apila como una tarjeta en vez de una fila de tabla */
