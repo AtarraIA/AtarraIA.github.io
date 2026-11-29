@@ -258,3 +258,29 @@ Browse the InceptionV1 atlas: which image activates each channel of the network 
 
 [footer]
 AtarraIA – Neural Networks Research Group · Universidad Nacional de Colombia, Medellín campus · 2026-2
+
+
+# ── Project: RAG ──────────────────────────────────────────────────
+
+[nav.rag]
+RAG
+
+[titulo.rag]
+*R*AG
+
+[texto.rag]
+Have you ever had an administrative question at the university and not known how to solve it? Do you ask in the WhatsApp groups and nobody answers? Do you look for the information on the university's websites and can't find it?
+
+In the research group we are designing a solution to these problems: a RAG, a system that has the context of everything at the university that matters to the community, and that you can ask questions, like a chatbot. These are the members of the group working on this project:
+
+[rag.carrera.ramon]
+Computer Science
+
+[rag.carrera.gustavo]
+Control Engineering
+
+[rag.carrera.nicolas]
+Systems Engineering
+
+[rag.carrera.thomas]
+Computer Science
