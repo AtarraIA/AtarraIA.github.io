@@ -284,3 +284,6 @@ Systems Engineering
 
 [rag.carrera.thomas]
 Computer Science
+
+[rag.carrera.david]
+Systems Engineering

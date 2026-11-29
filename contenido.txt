@@ -179,3 +179,6 @@ Ingeniería de Sistemas
 
 [rag.carrera.thomas]
 Ciencias de la Computación
+
+[rag.carrera.david]
+Ingeniería de Sistemas
