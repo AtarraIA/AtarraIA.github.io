@@ -226,6 +226,12 @@ Embeddings: geometry and search
 [presentacion.geometria.desc]
 Why more concepts than dimensions fit: angles between random vectors, collisions and capacity. Then a language model of Don Quixote that runs in the browser with its real weights: cutting it layer by layer, looking at its neurons and measuring the dimensionality of each token. In Spanish.
 
+[presentacion.atencion.titulo]
+Multi-head self-attention and positional encoding
+
+[presentacion.atencion.desc]
+How a word changes its vector depending on its context: attention coefficients, the query, key and value analogy, scaled self-attention, multiple heads, the transformer layer and sinusoidal positional encoding, with GPT-3's real dimensions. In Spanish.
+
 
 # ── Playgrounds ───────────────────────────────────────────────────
 
