@@ -23,20 +23,38 @@
   --sans:'Roboto','Helvetica Neue',Arial,sans-serif;
   --serif:'LM Roman','Latin Modern Roman','Computer Modern',Georgia,serif;
   --mono:'LM Mono','Latin Modern Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --mono-barra:'JetBrains Mono','LM Mono',ui-monospace,Menlo,Consolas,monospace;
+  /* la barra (la misma de las presentaciones de lenguaje) y los controles */
+  --hair:#e8e8e8; --faint:#c4c4c4; --dim:#6b6b6b; --goldfill:#f5c542; --b-gold:#b47d00; --b-blue:#0b6fb8;
+  --panel:#f6f7f9; --boton:#ffffff; --boton-borde:#bbbbbb; --boton-tinta:#333333; --boton-hover:#333333;
+  --clase0:#e8101a; --clase1:#1430ff; --gris-x:#7a7a7a; --etiqueta:#8a8a8a; --ambar:#e8a800;
+  color-scheme:light;
+}
+/* tema oscuro: tinta clara sobre negro, como atarraia.github.io (los lienzos traducen sus colores en el script del tema) */
+:root[data-theme="dark"]{
+  --bg:#000000; --ink:#ececec; --grey:#8c8c8c; --grey-d:#5c5c5c; --line:#1c1c1c;
+  --blue:#5b9cf0; --blue-l:#13243f; --magenta:#f04fd4; --magenta-l:#3a0f33;
+  --gold:#f5c542; --orange:#ff9f43; --red:#fc6255; --green:#83c167;
+  --hair:#1c1c1c; --faint:#3b3b3b; --dim:#8c8c8c; --goldfill:#f5c542; --b-gold:#f5c542; --b-blue:#58c4dd;
+  --panel:#0f1114; --boton:#0d0d0d; --boton-borde:#3b3b3b; --boton-tinta:#dddddd; --boton-hover:#dddddd;
+  --clase0:#ff4d4d; --clase1:#5c74ff; --gris-x:#8c8c8c; --etiqueta:#8c8c8c; --ambar:#f5c542;
+  color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
+  transition:background-color .5s ease, color .5s ease;
   font-family:var(--serif);
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
 
 /* ---------- escenario ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none; mix-blend-mode:normal}
 #viewport{
-  position:fixed; left:0; right:0; top:0; bottom:58px;
+  position:fixed; left:0; right:0; top:0; bottom:calc(84px + env(safe-area-inset-bottom, 0px));
   display:flex; align-items:center; justify-content:center;
   overflow:hidden;
 }
@@ -56,33 +74,33 @@ body{
 .slide.center{align-items:center; justify-content:center; text-align:center}
 .slide.mid{justify-content:center}
 .slide.libre{padding:0}
-.c-clase0{color:#e8101a} .c-clase1{color:#1430ff} .c-gris{color:#7a7a7a}   /* las clases: 0 en rojo, 1 en azul (como en layer_by_layer) */
+.c-clase0{color:var(--clase0)} .c-clase1{color:var(--clase1)} .c-gris{color:var(--gris-x)}   /* las clases: 0 en rojo, 1 en azul (como en layer_by_layer) */
 /* representaciones */
 .ecu{font-size:76px; margin-top:56px}
 .bases{font-size:40px; line-height:2.4; text-align:left}
 .bases sub{font-size:.5em}
 .flecha-et{display:inline-flex; flex-direction:column; align-items:center; line-height:1; margin:0 .35em; vertical-align:middle}
-.flecha-et .et{font-size:.45em; color:#8a8a8a; margin-bottom:-.15em}
-.hueco{display:inline-block; width:7em; border-bottom:3px solid #1b1b1b; vertical-align:-.1em}
+.flecha-et .et{font-size:.45em; color:var(--etiqueta); margin-bottom:-.15em}
+.hueco{display:inline-block; width:7em; border-bottom:3px solid var(--ink); vertical-align:-.1em}
 /* el decodificador: deslizadores */
 .lat{position:absolute; left:110px; top:300px; width:420px; display:flex; flex-direction:column; gap:42px; font-size:38px}
-.lat label{display:grid; grid-template-columns:60px 1fr 70px; align-items:center; gap:14px; color:#e01fbf}
-.lat input{width:100%; accent-color:#e01fbf; height:28px; cursor:pointer}
-.lat output{font-size:24px; color:#8a8a8a; text-align:right; font-variant-numeric:tabular-nums}
+.lat label{display:grid; grid-template-columns:60px 1fr 70px; align-items:center; gap:14px; color:var(--magenta)}
+.lat input{width:100%; accent-color:var(--magenta); height:28px; cursor:pointer}
+.lat output{font-size:24px; color:var(--etiqueta); text-align:right; font-variant-numeric:tabular-nums}
 .lat sub{font-size:.6em}
-.lat-reset{align-self:flex-start; font:22px 'LM Roman', Georgia, serif; padding:6px 18px; border:1.5px solid #bbb; border-radius:20px; background:#fff; color:#333; cursor:pointer}
-.lat-reset:hover{border-color:#333}
-.incrustado{position:absolute; left:0; top:0; width:1600px; height:795px; border:0; background:#fff}
+.lat-reset{align-self:flex-start; font:22px 'LM Roman', Georgia, serif; padding:6px 18px; border:1.5px solid var(--boton-borde); border-radius:20px; background:var(--boton); color:var(--boton-tinta); cursor:pointer}
+.lat-reset:hover{border-color:var(--boton-hover)}
+.incrustado{position:absolute; left:0; top:0; width:1600px; height:795px; border:0; background:var(--bg)}
 /* el decodificador de caras: 64 deslizadores */
 .deco-caras{position:absolute; left:90px; top:160px; width:880px}
 .deco-caras .rejilla{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 22px}
-.deco-caras label{display:grid; grid-template-columns:30px 1fr; align-items:center; font:15px 'LM Roman', Georgia, serif; color:#8a8a8a}
-.deco-caras input{width:100%; accent-color:#e01fbf; margin:0; cursor:pointer}
+.deco-caras label{display:grid; grid-template-columns:30px 1fr; align-items:center; font:15px 'LM Roman', Georgia, serif; color:var(--etiqueta)}
+.deco-caras input{width:100%; accent-color:var(--magenta); margin:0; cursor:pointer}
 .deco-caras .botones{margin-top:22px; display:flex; gap:14px}
-.deco-caras button{font:22px 'LM Roman', Georgia, serif; padding:6px 18px; border:1.5px solid #bbb; border-radius:20px; background:#fff; color:#333; cursor:pointer}
-.deco-caras button:hover{border-color:#333}
-.potencia{position:absolute; left:130px; top:730px; width:480px; display:grid; grid-template-columns:auto 1fr 50px; align-items:center; gap:14px; font:20px 'LM Roman', Georgia, serif; color:#8a8a8a}
-.potencia input{width:100%; accent-color:#e01fbf; cursor:pointer}
+.deco-caras button{font:22px 'LM Roman', Georgia, serif; padding:6px 18px; border:1.5px solid var(--boton-borde); border-radius:20px; background:var(--boton); color:var(--boton-tinta); cursor:pointer}
+.deco-caras button:hover{border-color:var(--boton-hover)}
+.potencia{position:absolute; left:130px; top:730px; width:480px; display:grid; grid-template-columns:auto 1fr 50px; align-items:center; gap:14px; font:20px 'LM Roman', Georgia, serif; color:var(--etiqueta)}
+.potencia input{width:100%; accent-color:var(--magenta); cursor:pointer}
 .potencia output{text-align:right; font-variant-numeric:tabular-nums}
 /* XOR */
 .xor-def{font-size:72px; margin-bottom:70px}
@@ -157,8 +175,9 @@ h1,h2,h3,p{margin:0}
 .st{display:none}
 
 /* ---------- portada ---------- */
-.c-ambar{color:#e8a800; --fg:#e8a800}
+.c-ambar{color:var(--ambar); --fg:var(--ambar)}
 .qr{display:block; width:520px; height:520px}
+:root[data-theme="dark"] .qr{background:#fff; padding:30px; border-radius:22px}   /* el código, oscuro sobre blanco para que se pueda leer */
 .logo{font-family:Impact,'Anton','Haettenschweiler','Arial Narrow Bold',sans-serif; font-size:150px; line-height:1; letter-spacing:.01em}
 
 /* ---------- piezas comunes ---------- */
@@ -174,7 +193,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- código ---------- */
 .codigo{font-family:var(--mono); font-size:30px; line-height:1.45; margin:10px 0 0; padding:28px 36px;
-  background:#f6f7f9; border-left:4px solid var(--blue); white-space:pre; tab-size:4}
+  background:var(--panel); border-left:4px solid var(--blue); white-space:pre; tab-size:4}
 .codigo .k{color:var(--blue); font-weight:bold} .codigo .f{color:var(--green)} .codigo .s{color:var(--red)}
 .codigo .n{color:var(--gold)} .codigo .o{color:var(--magenta)}
 .salida{font-family:var(--mono); font-size:28px; margin-top:26px; padding:14px 36px; border-top:1px solid var(--line); color:var(--ink)}
@@ -195,7 +214,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- el visualizador 3D (una página aparte, en un iframe) ---------- */
 .visor{position:absolute; inset:0}
-.visor iframe{width:100%; height:100%; border:0; display:block; background:#fff}
+.visor iframe{width:100%; height:100%; border:0; display:block; background:var(--bg)}
 
 /* ---------- pantalla de carga ---------- */
 #carga{position:fixed; inset:0; z-index:50; background:var(--bg); display:flex; flex-direction:column;
@@ -203,75 +222,55 @@ h1,h2,h3,p{margin:0}
 #carga.lista{opacity:0; pointer-events:none}
 #carga[hidden]{display:none}
 #carga .logo{font-size:96px}
-#carga-barra{width:min(520px, 70vw); height:4px; background:#e6e6e6; border-radius:3px; overflow:hidden}
-#carga-barra i{display:block; height:100%; width:0; background:var(--blue); border-radius:3px; transition:width .25s ease}
+#carga-barra{width:min(520px, 70vw); height:4px; background:var(--hair); border-radius:3px; overflow:hidden}
+#carga-barra i{display:block; height:100%; width:0; background:var(--goldfill); border-radius:3px; transition:width .25s ease}
 #carga-texto{font-size:20px; color:var(--grey)}
 
 /* ---------- escenas en lienzo (planos que se inclinan, se apilan y se mueven) ---------- */
 canvas.escena{position:absolute; inset:0; width:1600px; height:900px; display:block}
 .pizarra{position:absolute; left:130px; top:180px; width:440px; height:440px; border-radius:6px; cursor:crosshair; touch-action:none; box-shadow:0 2px 14px rgba(0,0,0,.18)}
-.borrar, .inferir{position:absolute; left:130px; top:650px; font:26px var(--serif, 'LM Roman', Georgia, serif); padding:8px 22px; border:1.5px solid #bbb; border-radius:22px; background:#fff; color:#333; cursor:pointer}
-.borrar:hover, .inferir:hover{border-color:#333}
+.borrar, .inferir{position:absolute; left:130px; top:650px; font:26px var(--serif, 'LM Roman', Georgia, serif); padding:8px 22px; border:1.5px solid #bbb; border-radius:22px; background:var(--boton); color:var(--boton-tinta); cursor:pointer}
+.borrar:hover, .inferir:hover{border-color:var(--boton-hover)}
 .inferir{left:auto; right:1030px; border-color:#e01fbf; color:#e01fbf}
 
-/* ---------- controles ---------- */
-#bar{
-  position:fixed; left:0; right:0; bottom:0; height:58px;
-  display:flex; align-items:center; gap:18px;
-  padding:0 24px;
-  background:linear-gradient(to top, rgba(255,255,255,.97), rgba(255,255,255,.8));
-  border-top:1px solid var(--line);
-  font-family:var(--serif);
-  z-index:10;
-}
-.btn{
-  appearance:none; background:transparent; border:1px solid #d4d4d4; color:var(--ink);
-  width:36px; height:36px; border-radius:50%; cursor:pointer;
-  font-size:17px; line-height:1; display:flex; align-items:center; justify-content:center;
-  transition:border-color .18s, background .18s, color .18s; flex:none;
-  font-family:var(--serif);
-}
-.btn:hover{border-color:var(--blue); color:var(--blue)}
-.btn:active{background:var(--blue-l)}
+/* ---------- controles: la barra de las presentaciones de lenguaje ---------- */
+#bar{position:fixed; left:0; right:0; bottom:0; height:calc(84px + env(safe-area-inset-bottom, 0px));
+  padding:0 max(22px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(22px, env(safe-area-inset-left, 0px));
+  display:flex; align-items:center; gap:16px; background:var(--bg); border-top:1px solid var(--hair); z-index:10;
+  transition:background-color .5s ease, border-color .5s ease, transform .3s ease}
+.btn{appearance:none; background:transparent; border:1px solid var(--faint); color:var(--ink); width:46px; height:46px; border-radius:50%;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; padding:0; transition:border-color .18s, color .18s, transform .3s}
+.btn:hover{border-color:var(--b-blue); color:var(--b-blue)}
+.btn svg{width:20px; height:20px}
+#tema{border-color:var(--b-gold); color:var(--b-gold)} #tema:hover{transform:rotate(40deg)}
+#tema .sol{display:none} :root[data-theme="light"] #tema .sol{display:block} :root[data-theme="light"] #tema .luna{display:none}
+#track{position:relative; flex:1 1 auto; height:46px; display:flex; align-items:center; min-width:60px}
+#ticks{position:absolute; left:0; right:0; top:50%; height:16px; transform:translateY(-50%); pointer-events:none}
+#ticks i{position:absolute; top:0; width:2px; height:16px; background:var(--faint)}
+#slider{-webkit-appearance:none; appearance:none; width:100%; background:transparent; margin:0; cursor:pointer; position:relative; z-index:2}
+#slider::-webkit-slider-runnable-track{height:4px; background:var(--hair); border-radius:3px}
+#slider::-moz-range-track{height:4px; background:var(--hair); border-radius:3px}
+#slider::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--goldfill); margin-top:-8px}
+#slider::-moz-range-thumb{width:20px; height:20px; border:none; border-radius:50%; background:var(--goldfill)}
+#fill{position:absolute; left:0; top:50%; height:4px; background:var(--goldfill); border-radius:3px; transform:translateY(-50%); pointer-events:none; z-index:1}
+#count{font-family:var(--mono-barra); font-size:16px; color:var(--dim); flex:none}
+#logo{font-family:var(--mono-barra); font-weight:700; letter-spacing:.15em; font-size:16px; color:var(--ink); flex:none}
+#logo span{color:var(--gold)}
+@media (max-width:620px){#logo,#count{display:none} #bar{gap:10px}}
+:focus-visible{outline:2px solid var(--b-blue); outline-offset:3px}
 
-#track{position:relative; flex:1 1 auto; height:36px; display:flex; align-items:center}
-#ticks{position:absolute; left:0; right:0; top:50%; height:14px; transform:translateY(-50%); pointer-events:none}
-#ticks i{position:absolute; top:0; width:1px; height:14px; background:#cfcfcf}
-#slider{
-  -webkit-appearance:none; appearance:none; width:100%; background:transparent; margin:0; cursor:pointer; position:relative; z-index:2;
-}
-#slider::-webkit-slider-runnable-track{height:4px; background:#e6e6e6; border-radius:3px}
-#slider::-moz-range-track{height:4px; background:#e6e6e6; border-radius:3px}
-#slider::-moz-range-progress{height:4px; background:var(--blue); border-radius:3px}
-#slider::-webkit-slider-thumb{
-  -webkit-appearance:none; appearance:none;
-  width:16px; height:16px; border-radius:50%; background:var(--blue); margin-top:-6px;
-  box-shadow:0 0 0 0 rgba(47,111,208,.28); transition:box-shadow .18s;
-}
-#slider:hover::-webkit-slider-thumb,#slider:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(47,111,208,.16)}
-#slider::-moz-range-thumb{width:16px; height:16px; border:none; border-radius:50%; background:var(--blue)}
-#fill{position:absolute; left:0; top:50%; height:4px; background:var(--blue); border-radius:3px; transform:translateY(-50%); pointer-events:none; z-index:1}
-
-#meta{display:flex; align-items:baseline; gap:18px; flex:none; min-width:280px; justify-content:flex-end}
-#count{font-family:var(--mono); font-size:16px; color:var(--grey)}
-#label{font-size:17px; color:var(--grey); max-width:0; white-space:nowrap; overflow:hidden}
-@media (min-width:900px){#label{max-width:320px; text-overflow:ellipsis}}
-
-/* ---------- en el celular: flechas a los lados y una barra más compacta ---------- */
+/* ---------- en el celular: flechas a los lados ---------- */
 .lado{display:none; position:fixed; top:50%; transform:translateY(-50%); z-index:9; width:44px; height:44px; border-radius:50%;
-  border:1px solid #d4d4d4; background:rgba(255,255,255,.85); color:var(--ink); font-size:20px; line-height:1;
-  align-items:center; justify-content:center; font-family:var(--serif); padding:0; -webkit-tap-highlight-color:transparent}
+  border:1px solid var(--faint); background:var(--bg); color:var(--ink); font-size:20px; line-height:1;
+  align-items:center; justify-content:center; font-family:var(--serif); padding:0; -webkit-tap-highlight-color:transparent; opacity:.85}
 .lado:active{background:var(--blue-l)}
 #lado-izq{left:8px} #lado-der{right:8px}
 @media (pointer:coarse), (max-width:820px){
   .lado{display:flex}
-  #bar{gap:10px; padding:0 10px}
-  #meta{min-width:0}
-  #label{display:none}
   #full{display:none}
 }
 body.fs #viewport{bottom:0}
-body.fs #bar{transform:translateY(100%); transition:transform .28s ease}
+body.fs #bar{transform:translateY(100%)}
 body.fs.bar-show #bar{transform:none}
 
 @media (prefers-reduced-motion:reduce){
@@ -279,6 +278,126 @@ body.fs.bar-show #bar{transform:none}
   .slide{transition-duration:.2s!important}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+/* ── Tema claro / oscuro (el mismo botón y la misma preferencia que las presentaciones de lenguaje) ──
+   Las láminas de HTML usan variables de CSS. Los lienzos dibujan con colores fijos pensados para fondo
+   blanco: en el tema oscuro, cada color que se les asigna (fillStyle, strokeStyle, gradientes) se traduce
+   aquí: los grises se invierten (blanco → negro, tinta → casi blanco) y los tintes pálidos pasan a tintes
+   oscuros; los colores de la presentación tienen su versión para fondo negro, y los demás colores vivos
+   (viridis, el amarillo de los brillos) se quedan como están. Lo que es una imagen (los dígitos de MNIST,
+   la pizarra, los lienzos fuera de pantalla que la red lee) no se traduce.
+   Las páginas incrustadas (capa por capa, el visualizador, el atlas) reciben esta misma función: siguen el
+   tema de la presentación y, además, traducen los colores de su propio CSS. */
+(function instalar(w){
+  var doc = w.document, raiz = doc.documentElement, dentro = w !== w.parent;
+  var madre = null;
+  try { if (dentro && w.parent.TEMA) madre = w.parent.document.documentElement; } catch (e) {}
+  function tema(){ return madre ? madre.dataset.theme : raiz.dataset.theme; }
+  if (!madre){ var t = null; try { t = w.localStorage.getItem('atarraia-tema'); } catch (e) {} raiz.dataset.theme = t === 'light' ? 'light' : 'dark'; }
+  else raiz.dataset.theme = tema();
+
+  /* los colores de la presentación, con su versión para fondo negro */
+  var FIJOS = {
+    '47,111,208': [91, 156, 240],   /* azul */
+    '224,31,191': [240, 79, 212],   /* magenta */
+    '226,112,27': [255, 159, 67],   /* naranja */
+    '20,48,255': [92, 116, 255],    /* la clase 1 */
+    '232,16,26': [255, 77, 77],     /* la clase 0 */
+    '61,154,58': [131, 193, 103],   /* verde */
+    '30,143,30': [110, 200, 110],
+    '211,63,51': [252, 98, 85], '214,48,39': [252, 98, 85], '220,38,38': [252, 98, 85],
+    '37,99,235': [96, 150, 250], '22,163,74': [90, 200, 120],
+    '194,122,18': [245, 197, 66], '232,168,0': [245, 197, 66]
+  };
+  function aHsl(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+    if (d){
+      s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function deHsl(h, s, l){
+    if (!s){ var v = Math.round(l * 255); return [v, v, v]; }
+    var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    function f(t){ if (t < 0) t += 1; if (t > 1) t -= 1;
+      return t < 1/6 ? p + (q - p) * 6 * t : t < 1/2 ? q : t < 2/3 ? p + (q - p) * (2/3 - t) * 6 : p; }
+    return [Math.round(f(h + 1/3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1/3) * 255)];
+  }
+  function oscuro(r, g, b){
+    var fijo = FIJOS[r + ',' + g + ',' + b];
+    if (fijo) return fijo;
+    var croma = (Math.max(r, g, b) - Math.min(r, g, b)) / 255, x;
+    if (croma <= .055){ x = aHsl(r, g, b); return deHsl(x[0], x[1], 1 - x[2]); }   /* gris: se invierte */
+    x = aHsl(r, g, b);
+    if (x[2] >= .55 && croma < .35) return deHsl(x[0], x[1], (1 - x[2]) * (.55 / .45));   /* tinte pálido → tinte oscuro */
+    return [r, g, b];                                                                  /* color vivo: igual */
+  }
+  var memo = {}, nMemo = 0;
+  var NOMBRES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function traducir(v){
+    if (typeof v !== 'string') return v;
+    var r = memo[v];
+    if (r !== undefined) return r;
+    var s = v.trim().toLowerCase(), m, c = null, a = null;
+    if (NOMBRES[s]) c = NOMBRES[s];
+    else if ((m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(s))){
+      var h = m[1]; if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      c = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    } else if ((m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+%?)\s*)?\)$/.exec(s))){
+      c = [Math.round(+m[1]), Math.round(+m[2]), Math.round(+m[3])]; if (m[4] != null) a = m[4];
+    }
+    if (c){ var o = oscuro(c[0], c[1], c[2]); r = a === null ? 'rgb(' + o.join(',') + ')' : 'rgba(' + o.join(',') + ',' + a + ')'; }
+    else r = v;
+    if (++nMemo > 20000){ memo = {}; nMemo = 0; }
+    return memo[v] = r;
+  }
+  function oscura(){ return tema() === 'dark'; }
+  var P = w.CanvasRenderingContext2D.prototype;
+  ['fillStyle', 'strokeStyle'].forEach(function(k){
+    var d = Object.getOwnPropertyDescriptor(P, k);
+    Object.defineProperty(P, k, { configurable: true, enumerable: d.enumerable, get: d.get, set: function(v){
+      if (oscura() && !this.__crudo){ var cv = this.canvas; if (cv.isConnected && !cv.classList.contains('pizarra')) v = traducir(v); }
+      d.set.call(this, v);
+    }});
+  });
+  var parada = w.CanvasGradient.prototype.addColorStop;
+  w.CanvasGradient.prototype.addColorStop = function(o, col){ return parada.call(this, o, oscura() ? traducir(col) : col); };
+
+  /* en una página incrustada: su CSS también se traduce, y el tema sigue al de la presentación */
+  if (madre){
+    var COLOR = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\([^)]*\)|\bwhite\b|\bblack\b/g, originales = [];
+    function recorrer(reglas){
+      for (var i = 0; i < reglas.length; i++){
+        var r = reglas[i];
+        if (r.cssRules) recorrer(r.cssRules);
+        if (!r.style) continue;
+        for (var j = 0; j < r.style.length; j++){
+          var prop = r.style[j], val = r.style.getPropertyValue(prop);
+          if (val && /#|rgb|white|black/.test(val)) originales.push([r.style, prop, val, r.style.getPropertyPriority(prop)]);
+        }
+      }
+    }
+    var listo = false;
+    function aplicarCss(){
+      if (!listo){
+        listo = true;
+        for (var i = 0; i < doc.styleSheets.length; i++){ try { recorrer(doc.styleSheets[i].cssRules); } catch (e) {} }
+      }
+      var os = oscura();
+      originales.forEach(function(o){ o[0].setProperty(o[1], os ? o[2].replace(COLOR, traducir) : o[2], o[3]); });
+      raiz.dataset.theme = tema();
+    }
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', aplicarCss); else aplicarCss();
+    new w.parent.MutationObserver(function(){ if (listo) aplicarCss(); }).observe(madre, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  w.TEMA = { traducir: traducir, instalar: instalar };
+})(window);
+</script>
 </head>
 <body tabindex="-1">
 
@@ -667,20 +786,18 @@ body.fs.bar-show #bar{transform:none}
 <button class="lado" id="lado-izq" aria-label="Anterior">←</button>
 <button class="lado" id="lado-der" aria-label="Siguiente">→</button>
 
-<div id="bar">
-  <button class="btn" id="prev" title="Anterior (←)">←</button>
-  <button class="btn" id="next" title="Siguiente (→ o espacio)">→</button>
-  <div id="track">
-    <div id="ticks"></div>
-    <div id="fill"></div>
-    <input type="range" id="slider" min="0" max="1" step="1" value="0" aria-label="Línea de tiempo de la presentación">
-  </div>
-  <div id="meta">
-    <span id="label"></span>
-    <span id="count">1 / 1</span>
-  </div>
-  <button class="btn" id="full" title="Pantalla completa (F)">⛶</button>
-</div>
+<nav id="bar" aria-label="Navegación">
+  <span id="logo">ATARRA<span>IA</span></span>
+  <button class="btn" id="prev" aria-label="Anterior" title="Anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="btn" id="next" aria-label="Siguiente" title="Siguiente (→ o espacio)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="track"><div id="ticks"></div><div id="fill"></div><input type="range" id="slider" min="0" max="1" step="1" value="0" aria-label="Paso de la presentación"></div>
+  <span id="count">1 / 1</span>
+  <button class="btn" id="tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro (D)">
+    <svg class="luna" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
+  <button class="btn" id="full" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
 
 <script>
 (function(){
@@ -692,7 +809,6 @@ body.fs.bar-show #bar{transform:none}
   var fill = document.getElementById('fill');
   var ticks = document.getElementById('ticks');
   var countEl = document.getElementById('count');
-  var labelEl = document.getElementById('label');
 
   /* ---------- partir el texto en unidades animables ---------- */
   function splitUnits(root, perChar){
@@ -843,7 +959,7 @@ body.fs.bar-show #bar{transform:none}
     var pct = beats.length > 1 ? n / (beats.length - 1) * 100 : 0;
     fill.style.width = pct + '%';
     countEl.textContent = (n + 1) + ' / ' + beats.length;
-    labelEl.textContent = slides[si].dataset.label || '';
+    document.title = 'Redes neuronales' + (slides[si].dataset.label ? ' · ' + slides[si].dataset.label : '');
     try { history.replaceState(null, '', '#' + n); } catch (err) {}
   }
 
@@ -852,6 +968,23 @@ body.fs.bar-show #bar{transform:none}
   document.getElementById('prev').addEventListener('click', function(){ setIndex(idx - 1, true); });
   document.getElementById('next').addEventListener('click', function(){ setIndex(idx + 1, true); });
   document.getElementById('full').addEventListener('click', toggleFull);
+
+  /* ---------- tema: el círculo que se abre desde el botón, como en las presentaciones de lenguaje ---------- */
+  var raiz = document.documentElement, REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ponerTema(t, boton){
+    var aplicar = function(){ raiz.dataset.theme = t; };
+    try { localStorage.setItem('atarraia-tema', t); } catch (err) {}
+    if (document.startViewTransition && !REDUCE && boton){
+      var b = boton.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var vt = document.startViewTransition(aplicar);
+      vt.ready.then(function(){ raiz.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 750, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }); }).catch(function(){});
+    } else aplicar();
+  }
+  var botonTema = document.getElementById('tema');
+  function alternarTema(){ ponerTema(raiz.dataset.theme === 'light' ? 'dark' : 'light', botonTema); }
+  botonTema.addEventListener('click', alternarTema);
   document.getElementById('lado-izq').addEventListener('click', function(e){ e.stopPropagation(); setIndex(idx - 1, true); });
   document.getElementById('lado-der').addEventListener('click', function(e){ e.stopPropagation(); setIndex(idx + 1, true); });
   /* deslizar el dedo a los lados también cambia de paso (no sobre lo interactivo) */
@@ -901,6 +1034,7 @@ body.fs.bar-show #bar{transform:none}
       case 'Home': e.preventDefault(); setIndex(0, false); break;
       case 'End': e.preventDefault(); setIndex(beats.length - 1, false); break;
       case 'f': case 'F': e.preventDefault(); toggleFull(); break;
+      case 'd': case 'D': case 'n': case 'N': e.preventDefault(); alternarTema(); break;
     }
   });
 
@@ -1967,7 +2101,7 @@ function cargada(img){
         c.translate(lerp(800, BX, rot), lerp(430, BY, rot)); c.rotate(rot * Math.PI / 2); c.scale(lerp(1, BS, rot), 1); c.translate(-800, -430);
       }
       if (PIX && cur.dig > .003){
-        c.save(); c.globalAlpha = Math.min(1, cur.dig); girar();
+        c.save(); c.globalAlpha = Math.min(1, cur.dig); girar(); c.__crudo = true;
         for (var r = 0; r < 28; r++){
           var k = cur['r' + r] || 0;
           var x = lerp(X0, VX + r * 28 * U, k), y = lerp(Y0 + r * F, VY, k), w = lerp(LADO, 28 * U, k) / 28, h = lerp(F, VH, k);
@@ -1977,7 +2111,7 @@ function cargada(img){
             c.fillRect(x + q * w, y, w + .6, h + .6);
           }
         }
-        c.restore();
+        c.__crudo = false; c.restore();
       }
       c.strokeStyle = AZUL; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
       /* las llaves de 28 */
@@ -2492,12 +2626,12 @@ function cargada(img){
       /* con recorte: lo que ve la red (28 × 28), entre la pizarra y la red */
       if (op.centrar){
         var PX = 640, PY = 330, PL = 140, ap = op.boton ? Math.max(0, Math.min(1, (ahora - tInf) / 350)) : 1;
-        c.save(); c.fillStyle = '#111'; c.fillRect(PX, PY, PL, PL);
+        c.save(); c.__crudo = true; c.fillStyle = '#111'; c.fillRect(PX, PY, PL, PL);
         if (entrada && ap > 0){
           c.globalAlpha = ap;
           for (var q = 0; q < 784; q++) if (entrada[q] > .01){ var gq = Math.round(255 * entrada[q]); c.fillStyle = 'rgb(' + gq + ',' + gq + ',' + gq + ')'; c.fillRect(PX + (q % 28) * PL / 28, PY + Math.floor(q / 28) * PL / 28, PL / 28 + .3, PL / 28 + .3); }
         }
-        c.restore();
+        c.__crudo = false; c.restore();
         rico(c, [['lo que ve la red', '#8a8a8a', 'n']], PX + PL / 2, PY + PL + 26, 22, 'center', 1);
         rico(c, [['(recortado y centrado)', '#8a8a8a', 'n']], PX + PL / 2, PY + PL + 52, 20, 'center', 1);
       }
@@ -3527,10 +3661,16 @@ function cargada(img){
       fr.style.display = sl.classList.contains('active') ? '' : 'none';
       if (fr.getAttribute('src')) return;
       var d = fr.dataset.src;
-      if (d.indexOf('data:') !== 0){ fr.setAttribute('src', d); return; }   /* una ruta: la página se abre desde su carpeta */
+      if (d.indexOf('data:') !== 0){   /* una ruta: la página se abre desde su carpeta; el tema se le instala al cargar */
+        fr.addEventListener('load', function(){ try { var w2 = fr.contentWindow; if (!w2.TEMA) (0, w2.eval)('(' + TEMA.instalar.toString() + ')(window)'); } catch (e) {} });
+        fr.setAttribute('src', d); return;
+      }
       var b64 = d.slice(d.indexOf(',') + 1), bin = atob(b64), u = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      fr.setAttribute('src', URL.createObjectURL(new Blob([u], {type: 'text/html'})));
+      var html = new TextDecoder('utf-8').decode(u);
+      /* el tema de la presentación, instalado antes que los scripts de la página */
+      html = html.replace(/<head[^>]*>/i, function(m){ return m + '<script>(' + TEMA.instalar.toString() + ')(window);<\/script>'; });
+      fr.setAttribute('src', URL.createObjectURL(new Blob([html], {type: 'text/html'})));
     }
     new MutationObserver(ver).observe(sl, {attributes: true, attributeFilter: ['class']}); ver();
   });
@@ -4257,8 +4397,10 @@ function cargada(img){
     var L = RED[0], mx = 0, cvs = document.createElement('canvas'); cvs.width = cvs.height = 28;
     for (var p = 0; p < 784; p++) mx = Math.max(mx, Math.abs(L.w[j * 784 + p]));
     var cx = cvs.getContext('2d'), im = cx.createImageData(28, 28);
-    for (p = 0; p < 784; p++){ var vv = L.w[j * 784 + p] / mx, col = colorDiv((vv < 0 ? -1 : 1) * Math.pow(Math.abs(vv), gam == null ? .5 : gam));   /* con más contraste */ im.data[4 * p] = col[0]; im.data[4 * p + 1] = col[1]; im.data[4 * p + 2] = col[2]; im.data[4 * p + 3] = 255; }
-    cx.putImageData(im, 0, 0); cvs.max = mx; return cvs;
+    var oscuro = document.documentElement.dataset.theme === 'dark';
+    for (p = 0; p < 784; p++){ var vv = L.w[j * 784 + p] / mx, col = colorDiv((vv < 0 ? -1 : 1) * Math.pow(Math.abs(vv), gam == null ? .5 : gam));
+      if (oscuro) col = TEMA.traducir('rgb(' + col.join(',') + ')').slice(4, -1).split(',').map(Number);   /* el cero, oscuro */   /* con más contraste */ im.data[4 * p] = col[0]; im.data[4 * p + 1] = col[1]; im.data[4 * p + 2] = col[2]; im.data[4 * p + 3] = 255; }
+    cx.putImageData(im, 0, 0); cvs.max = mx; cvs.tema = document.documentElement.dataset.theme; return cvs;
   }
   function montarPesosImagen(id){
     var cv = document.getElementById(id); if (!cv) return;
@@ -4402,7 +4544,7 @@ function cargada(img){
     cv.addEventListener('click', function(ev){ ev.stopPropagation(); });
     function cuadro(){
       if (!RED) RED = redFinal();
-      if (!IMGS){ IMGS = []; for (var j = 0; j < 256; j++) IMGS.push(imagenNeurona(RED, j, GAM)); }
+      if (!IMGS || IMGS[0].tema !== document.documentElement.dataset.theme){ IMGS = []; for (var j = 0; j < 256; j++) IMGS.push(imagenNeurona(RED, j, GAM)); }
       var ancho = cv.getBoundingClientRect().width || 1600;
       var kk = Math.round(Math.min(3, Math.max(1, ancho / 1600 * (window.devicePixelRatio || 1))) * 4) / 4;
       if (kk !== K){ K = kk; cv.width = Math.round(1600 * kk); cv.height = Math.round(900 * kk); }
@@ -4744,7 +4886,7 @@ function cargada(img){
     /* 2: una GPU: miles de núcleos trabajando a la vez, y el ventilador girando */
     function gpu(ahora, a){
       var x = AX - 210, y = Y[1] - 70, W = 420, H = 140, t = (ahora - tp[4]) / 1000;
-      c.save(); c.globalAlpha = a;
+      c.save(); c.globalAlpha = a; c.__crudo = true;   /* la GPU es un objeto: sus colores no cambian con el tema */
       c.fillStyle = '#2b2f36'; c.beginPath(); c.roundRect ? c.roundRect(x, y, W, H, 12) : c.rect(x, y, W, H); c.fill();
       c.fillStyle = '#c9a227'; for (var q = 0; q < 14; q++) c.fillRect(x + 40 + q * 22, y + H, 14, 12);   /* los contactos */
       /* los núcleos: una cuadrícula que se enciende en olas */
@@ -4759,7 +4901,7 @@ function cargada(img){
       c.translate(fx, fy); c.rotate(t * 9); c.fillStyle = '#5b6370';
       for (q = 0; q < 7; q++){ c.rotate(2 * Math.PI / 7); c.beginPath(); c.ellipse(0, -30, 11, 26, .5, 0, 2 * Math.PI); c.fill(); }
       c.fillStyle = '#8a929e'; c.beginPath(); c.arc(0, 0, 13, 0, 2 * Math.PI); c.fill();
-      c.restore();
+      c.__crudo = false; c.restore();
     }
     /* 3: la red de InceptionV1 con la visualización de cada neurona */
     function abstracciones(ahora, a){
