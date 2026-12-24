@@ -1,0 +1,23 @@
+{
+ "semestre": {
+  "hora": "10:00AM",
+  "dia": {"es": "Todos los|lunes", "en": "Every|Monday"},
+  "lugar": {"es": "A partir del|próximo semestre", "en": "Starting|next semester"},
+  "texto": {
+   "es": "Estamos tomando un descanso. Pronto estaremos definiendo el salón, el cronograma y los temas que estaremos explorando el próximo semestre. ¡Estate atento!",
+   "en": "We are taking a break. Soon we will be settling the room, the schedule and the topics we will be exploring next semester. Stay tuned!"
+  },
+  "flyer": "volveremos-2027-1",
+  "alt": {
+   "es": "Volveremos muy pronto, todos los lunes a partir del próximo semestre",
+   "en": "We'll be back very soon, every Monday starting next semester"
+  }
+ },
+ "semana": {
+  "texto": {
+   "es": "Muy pronto anunciaremos el tema de esta sesión. No se necesita ningún prerrequisito, ni haber asistido antes.",
+   "en": "We will announce the topic of this session very soon. There are no prerequisites, and you don't need to have come before."
+  },
+  "tarjeta": {"es": "c:Muy|g:Pronto", "en": "c:Very|g:Soon"}
+ }
+}
