@@ -1,0 +1,12 @@
+# Solo los archivos de la página: las presentaciones se quedan como las guardó cada quien
+/*.html text eol=lf
+/*.md text eol=lf
+/contenido/** text eol=lf
+/css/** text eol=lf
+/herramientas/** text eol=lf
+/js/** text eol=lf
+/playgrounds/** text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.mp4 binary
+*.woff2 binary

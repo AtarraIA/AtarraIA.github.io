@@ -1,0 +1,59 @@
+[
+ {
+  "clave": "cf",
+  "nombre": {"es": "Filtros convolucionales", "en": "Convolutional filters"},
+  "descripcion": {
+   "es": "Explora de forma interactiva cómo los filtros convolucionales transforman imágenes.",
+   "en": "Explore interactively how convolutional filters transform images."
+  },
+  "url": "https://atarraia.github.io/convolutional-filters-playground/"
+ },
+ {
+  "clave": "ff",
+  "nombre": {"es": "Redes neuronales feedforward", "en": "Feedforward neural networks"},
+  "descripcion": {
+   "es": "Visualiza cómo las redes neuronales feedforward transforman el espacio.",
+   "en": "See how feedforward neural networks transform space."
+  },
+  "url": "https://atarraia.github.io/feedforwardnn-playground/"
+ },
+ {
+  "clave": "fv",
+  "nombre": {"es": "Visualización de características", "en": "Feature visualization"},
+  "descripcion": {
+   "es": "Recorre el atlas de InceptionV1: qué imagen activa cada canal de la red y qué fotos de ImageNet lo activan más.",
+   "en": "Browse the InceptionV1 atlas: which image activates each channel of the network and which ImageNet photos activate it most."
+  },
+  "url": "https://atarraia.github.io/feature-visualization-playground/"
+ },
+ {
+  "clave": "texto",
+  "nombre": {"es": "Generando texto desde un libro", "en": "Generating text from a book"},
+  "descripcion": {
+   "es": "Un modelo de N-gramas lee Don Quijote o La Regenta y escribe texto nuevo, palabra por palabra. Cambia cuánto recuerda y mira qué opciones tuvo en cada paso.",
+   "en": "An N-gram model reads Don Quijote or La Regenta and writes new text, word by word. Change how much it remembers and see what options it had at each step."
+  },
+  "url": "playgrounds/texto/",
+  "hogar": true
+ },
+ {
+  "clave": "caras",
+  "nombre": {"es": "Creando rostros con 64 números", "en": "Creating faces with 64 numbers"},
+  "descripcion": {
+   "es": "Mueve las 64 neuronas del centro de una red y mira, en vivo, la cara que dibuja con ellas.",
+   "en": "Move the 64 neurons at the center of a network and watch, live, the face it draws with them."
+  },
+  "url": "playgrounds/caras/",
+  "hogar": true
+ },
+ {
+  "clave": "numero",
+  "nombre": {"es": "¿Qué número es este?", "en": "What digit is this?"},
+  "descripcion": {
+   "es": "Dibuja un número y mira, en vivo, cómo una red neuronal lo reconoce capa por capa.",
+   "en": "Draw a digit and watch, live, how a neural network recognizes it layer by layer."
+  },
+  "url": "playgrounds/numero/",
+  "hogar": true
+ }
+]
